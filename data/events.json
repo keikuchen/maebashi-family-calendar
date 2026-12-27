@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T00:34:42+09:00",
-  "windowStart": "2026-12-13",
-  "windowEnd": "2027-03-27",
+  "generatedAt": "2026-12-28T00:56:02+09:00",
+  "windowStart": "2026-12-14",
+  "windowEnd": "2027-03-28",
   "sourceCounts": {
     "maebashi_city_hp": 38,
     "kosodate_hiroba": 6,
@@ -10,30 +10,6 @@
   },
   "errors": [],
   "events": [
-    {
-      "id": "e719c3e2-df50-5aa3-9b6a-7e95d4da7dc0",
-      "facilityId": "chuo_event_hiroba",
-      "dedupKey": "chuo_event_hiroba:2026-12-13:any:前橋中央通り商店街いちにちワーゲ",
-      "title": "前橋中央通り商店街 いちにちワーゲン博物館",
-      "summary": "カテゴリ: 観る・くつろぐ / 会場: 前橋中央イベント広場\n前橋市千代田町二丁目8-21 / 詳細はまえばし igoo のイベントページをご確認ください。",
-      "eventDate": "2026-12-13",
-      "startTime": null,
-      "endTime": null,
-      "venueName": "前橋中央イベント広場",
-      "address": "前橋市千代田町二丁目8番21号",
-      "minAgeMonths": null,
-      "maxAgeMonths": null,
-      "isAgeAmbiguous": true,
-      "targetAgeRawText": "対象年齢表記なし",
-      "requiresReservation": null,
-      "tags": [
-        "話す",
-        "見る"
-      ],
-      "primarySourceUrl": "https://www.igoo.info/events/event/7797/",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
     {
       "id": "10c0bf7f-4d58-5622-bbdf-13919cddd2db",
       "facilityId": null,
@@ -382,6 +358,30 @@
         "話す"
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e8%a6%aa%e5%ad%90%e7%9d%a1%e7%9c%a0%e8%ac%9b%e5%ba%a7-42/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "af3a9987-ea13-5c36-ab2c-2045dc017736",
+      "facilityId": null,
+      "dedupKey": "昌賢学園まえばしホール前橋市民文化会館大ホール:2027-01-23:any:前橋ニューイヤーコンサート山中千",
+      "title": "前橋ニューイヤーコンサート 「山中千尋トリオ ジャズ・ライブ2027」",
+      "summary": "カテゴリ: 観る・聴く / 会場: 昌賢学園まえばしホール(前橋市民文化会館)大ホール / 詳細はまえばし igoo のイベントページをご確認ください。",
+      "eventDate": "2027-01-23",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "昌賢学園まえばしホール(前橋市民文化会館)大ホール",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "聴く",
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7951/",
       "subSourceUrls": [],
       "isCancelled": false
     },
