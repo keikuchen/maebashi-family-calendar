@@ -61,10 +61,19 @@ class AppConfigSpecTest {
         val jaContent = jaStrings.readText()
         assertTrue(jaContent.contains("CFBundleDisplayName = \"おでかけカレンダー\";"))
         assertTrue(jaContent.contains("CFBundleName = \"まえばしおでかけカレンダー\";"))
+        assertTrue(jaContent.contains("NSCalendarsWriteOnlyAccessUsageDescription = \"選択したイベントをカレンダーに登録するために使用します\";"))
+        assertTrue(jaContent.contains("NSCalendarsUsageDescription = \"選択したイベントをカレンダーに登録するために使用します\";"))
+        assertTrue(jaContent.contains("NSUserNotificationUsageDescription = \"前日にイベントの通知を送信します\";"))
 
         val enContent = enStrings.readText()
         assertTrue(enContent.contains("CFBundleDisplayName = \"FamilyCal\";"))
         assertTrue(enContent.contains("CFBundleName = \"Maebashi Family Calendar\";"))
+        assertTrue(enContent.contains("NSCalendarsWriteOnlyAccessUsageDescription = \"Used to add selected events to your calendar.\";"))
+
+        val infoPlist = File(iosRoot, "iosApp/Info.plist").readText()
+        assertTrue(infoPlist.contains("<string>選択したイベントをカレンダーに登録するために使用します</string>"))
+        assertTrue(infoPlist.contains("<string>前日にイベントの通知を送信します</string>"))
+        assertTrue(!infoPlist.contains("子育てイベント"))
 
         val pbxproj = File(iosRoot, "iosApp.xcodeproj/project.pbxproj").readText()
         val bundleIdMatches = Regex("""PRODUCT_BUNDLE_IDENTIFIER = com\.tamurakei\.maebashifamilycalendar;""")

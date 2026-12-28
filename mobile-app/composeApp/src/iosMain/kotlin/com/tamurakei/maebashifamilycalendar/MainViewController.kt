@@ -12,7 +12,7 @@ import com.tamurakei.maebashifamilycalendar.data.MaebashiSeedDataSource
 import com.tamurakei.maebashifamilycalendar.platform.IosExternalUrlLauncher
 import com.tamurakei.maebashifamilycalendar.platform.IosLocalNotificationScheduler
 import com.tamurakei.maebashifamilycalendar.platform.IosNotificationBridge
-import com.tamurakei.maebashifamilycalendar.ui.MaebashiKosodateApp
+import com.tamurakei.maebashifamilycalendar.ui.MaebashiFamilyCalendarApp
 import platform.UIKit.UIViewController
 
 /**
@@ -45,7 +45,7 @@ fun MainViewController(
     }
     val pendingNotificationEventId by IosNotificationBridge.tappedEventId.collectAsState()
 
-    MaebashiKosodateApp(
+    MaebashiFamilyCalendarApp(
         repository = repository,
         urlLauncher = urlLauncher,
         pendingNotificationEventId = pendingNotificationEventId,

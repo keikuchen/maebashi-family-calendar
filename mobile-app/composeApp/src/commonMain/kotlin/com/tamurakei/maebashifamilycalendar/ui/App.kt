@@ -28,10 +28,10 @@ private enum class AppDestination {
 }
 
 /**
- * 前橋市子育てイベントカレンダー ルート Composable（ViewModel渡し）
+ * まえばしおでかけカレンダー ルート Composable（ViewModel渡し）
  */
 @Composable
-fun MaebashiKosodateApp(
+fun MaebashiFamilyCalendarApp(
     viewModel: KosodateViewModel,
     modifier: Modifier = Modifier,
     pendingNotificationEventId: String? = null,
@@ -111,7 +111,7 @@ fun MaebashiKosodateApp(
  * リポジトリとURLランチャーから直接起動するオーバーロード
  */
 @Composable
-fun MaebashiKosodateApp(
+fun MaebashiFamilyCalendarApp(
     repository: KosodateRepository,
     urlLauncher: ExternalUrlLauncher,
     modifier: Modifier = Modifier,
@@ -124,7 +124,7 @@ fun MaebashiKosodateApp(
             urlLauncher = urlLauncher,
         )
     }
-    MaebashiKosodateApp(
+    MaebashiFamilyCalendarApp(
         viewModel = viewModel,
         modifier = modifier,
         pendingNotificationEventId = pendingNotificationEventId,

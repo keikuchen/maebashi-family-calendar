@@ -20,7 +20,7 @@ import com.tamurakei.maebashifamilycalendar.platform.AndroidExternalUrlLauncher
 import com.tamurakei.maebashifamilycalendar.platform.AndroidLocalNotificationScheduler
 import com.tamurakei.maebashifamilycalendar.platform.provideAndroidDebugSeedProvider
 import com.tamurakei.maebashifamilycalendar.platform.provideAndroidDevRemoteDataSource
-import com.tamurakei.maebashifamilycalendar.ui.MaebashiKosodateApp
+import com.tamurakei.maebashifamilycalendar.ui.MaebashiFamilyCalendarApp
 
 /**
  * Android エントリポイント Activity
@@ -66,7 +66,7 @@ class MainActivity : ComponentActivity() {
                 )
             }
 
-            MaebashiKosodateApp(
+            MaebashiFamilyCalendarApp(
                 repository = repository,
                 urlLauncher = urlLauncher,
                 pendingNotificationEventId = pendingNotificationEventId,

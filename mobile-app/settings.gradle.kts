@@ -1,4 +1,4 @@
-rootProject.name = "MaebashiKosodateApp"
+rootProject.name = "MaebashiFamilyCalendar"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
