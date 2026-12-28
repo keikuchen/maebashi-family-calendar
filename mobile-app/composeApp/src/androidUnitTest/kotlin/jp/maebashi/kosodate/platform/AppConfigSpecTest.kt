@@ -46,7 +46,7 @@ class AppConfigSpecTest {
             setLocale(Locale.JAPANESE)
         }
         val jaContext = appContext.createConfigurationContext(jaConfig)
-        assertEquals("おでかけ", jaContext.getString(R.string.app_name))
+        assertEquals("おでかけカレンダー", jaContext.getString(R.string.app_name))
     }
 
     @Test
@@ -59,7 +59,7 @@ class AppConfigSpecTest {
         assertTrue("Missing en.lproj/InfoPlist.strings", enStrings.isFile)
 
         val jaContent = jaStrings.readText()
-        assertTrue(jaContent.contains("CFBundleDisplayName = \"おでかけ\";"))
+        assertTrue(jaContent.contains("CFBundleDisplayName = \"おでかけカレンダー\";"))
         assertTrue(jaContent.contains("CFBundleName = \"まえばしおでかけカレンダー\";"))
 
         val enContent = enStrings.readText()
