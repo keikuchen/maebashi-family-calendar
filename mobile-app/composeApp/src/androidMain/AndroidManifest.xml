@@ -27,10 +27,10 @@
 
         <activity
             android:name="com.google.android.gms.oss.licenses.OssLicensesMenuActivity"
-            android:theme="@style/Theme.MaebashiKosodate.OssLicenses" />
+            android:theme="@style/Theme.MaebashiFamilyCalendar.OssLicenses" />
         <activity
             android:name="com.google.android.gms.oss.licenses.OssLicensesActivity"
-            android:theme="@style/Theme.MaebashiKosodate.OssLicenses" />
+            android:theme="@style/Theme.MaebashiFamilyCalendar.OssLicenses" />
 
         <receiver
             android:name=".platform.DayBeforeNotificationReceiver"
