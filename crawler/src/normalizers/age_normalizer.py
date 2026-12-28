@@ -68,18 +68,39 @@ _AMBIGUOUS_KEYWORDS: tuple[str, ...] = (
 )
 
 
+_FEE_LINE_PREFIX_RE = re.compile(
+    r"^\s*(?:料金|参加費|入場料|観覧料|材料費|費用|チケット|申込・受付)\s*[:：]"
+)
+_PRICING_TIER_SNIPPET_RE = re.compile(
+    r"(?:無料|半額|割引|有料|\d[\d,]*\s*円)"
+)
+
+
 def _extract_age_text_from_description(description: str) -> str:
     if not description:
         return ""
     norm_desc = unicodedata.normalize("NFKC", description)
-    patterns = [
-        r"(?:対象年齢|対象者|対象)\s*[：:・は]\s*([^\n。]+)",
-        r"((?:生後\d+[ヶかカ箇]?月|0歳|1歳|2歳|3歳|4歳|5歳|未就学児|未就園児|乳幼児|首すわり|ハイハイ|よちよち|年少|年中|年長|小学生)[^\n。]{0,30})",
+    # 1. 明示的な「対象: 〜」「対象年齢: 〜」表記を最優先で抽出
+    m_explicit = re.search(r"(?:対象年齢|対象者|対象)\s*[：:・は]\s*([^\n。]+)", norm_desc)
+    if m_explicit:
+        return m_explicit.group(1).strip()
+
+    # 2. ラベル無しの暗黙抽出では、料金行（「料金: 500円 ※5歳以下無料」「（小学生 500円）」等）を除外する
+    #    ※「5歳以下無料」は全年齢対象かつ5歳以下無料の料金条件であり、対象年齢制限ではないため
+    non_fee_lines = [
+        line for line in norm_desc.splitlines()
+        if not _FEE_LINE_PREFIX_RE.match(line)
     ]
-    for pat in patterns:
-        m = re.search(pat, norm_desc)
-        if m:
-            return m.group(1).strip()
+    non_fee_text = "\n".join(non_fee_lines)
+    implicit_pat = (
+        r"((?:生後\d+[ヶかカ箇]?月|0歳|1歳|2歳|3歳|4歳|5歳|未就学児|未就園児|乳幼児|"
+        r"首すわり|ハイハイ|よちよち|年少|年中|年長|小学生)[^\n。]{0,30})"
+    )
+    for m_imp in re.finditer(implicit_pat, non_fee_text):
+        snippet = m_imp.group(1).strip()
+        if _PRICING_TIER_SNIPPET_RE.search(snippet):
+            continue
+        return snippet
     return ""
 
 

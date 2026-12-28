@@ -33,8 +33,9 @@ from .common import (
 
 IGOO_FULLCAL_BASE_URL = "https://www.igoo.info/wp/wp-admin/admin-ajax.php"
 
-# 大人向け・子育て不適合イベントの除外キーワード
-ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
+# 飲酒・ナイトライフ・出会い・年齢制限・ギャンブル等のハード除外キーワード
+# （タイトルに子どもワードが含まれていても安全・適合性の観点から必ず除外する）
+STRICT_ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
     # 飲酒・ナイトライフ関連
     "飲み放題",
     "日本酒",
@@ -62,7 +63,7 @@ ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
     "夜イベント",
     "夜のまちなか",
     "語る夜",
-    # 出会い・年齢制限・大人対象関連
+    # 出会い・明確な年齢制限関連
     "婚活",
     "街コン",
     "合コン",
@@ -72,12 +73,21 @@ ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
     "18歳以上",
     "成人限定",
     "大人限定",
+    "未成年不可",
+    "お子様連れ不可",
+    # ギャンブル等
+    "麻雀大会",
+    "パチンコ",
+    "競輪予想",
+)
+
+# ビジネス・投資・金融・大人向け展示等のソフト除外キーワード
+# （タイトルに「子ども」「小学生」「親子」等の子ども向け明示ワードがある場合は、
+#   子ども向け金融教育・起業体験等の可能性があるため除外せず通過させる）
+SOFT_ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
     "大人向け",
     "大人の女性",
     "大人の男性",
-    "未成年不可",
-    "お子様連れ不可",
-    # ビジネス・投資・金融・専門セミナー関連
     "ビジネスセミナー",
     "経営者セミナー",
     "経営戦略",
@@ -97,10 +107,11 @@ ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
     "就活セミナー",
     "採用説明会",
     "btob",
-    # ギャンブル等
-    "麻雀大会",
-    "パチンコ",
-    "競輪予想",
+)
+
+# 後方互換用（全大人向け除外キーワードの和集合）
+ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
+    STRICT_ADULT_EXCLUSION_KEYWORDS + SOFT_ADULT_EXCLUSION_KEYWORDS
 )
 
 # 明確に子ども・親子・子育て向けのキーワード
@@ -176,17 +187,34 @@ ALL_AGES_CULTURAL_KEYWORDS: tuple[str, ...] = (
 )
 
 
+def _has_child_direct_keyword(text: str) -> bool:
+    norm = unicodedata.normalize("NFKC", text or "").lower()
+    if not norm.strip():
+        return False
+    return any(ok_word.lower() in norm for ok_word in CHILD_DIRECT_KEYWORDS)
+
+
 def is_excluded_adult_event(
     title: str,
     description: str,
     categories: list[str],
 ) -> bool:
-    """大人向け除外キーワード（飲酒・ナイトライフ・婚活・投資/金融セミナー等）に該当するかを判定する"""
+    """
+    大人向け除外判定:
+    1. 飲酒・婚活・年齢制限等のハード除外ワードに該当する場合は無条件で除外
+    2. タイトルに子ども直接ワード（「子ども」「親子」「小学生」等）が含まれる場合は
+       ビジネス・投資・金融系のソフト除外ワードでは除外しない
+    3. それ以外でソフト除外ワードに該当する場合は除外
+    """
     combined_raw = " ".join([title or "", description or "", " ".join(categories or [])])
     norm = unicodedata.normalize("NFKC", combined_raw).lower()
     if not norm.strip():
         return False
-    return any(ng_word.lower() in norm for ng_word in ADULT_EXCLUSION_KEYWORDS)
+    if any(ng_word.lower() in norm for ng_word in STRICT_ADULT_EXCLUSION_KEYWORDS):
+        return True
+    if _has_child_direct_keyword(title):
+        return False
+    return any(ng_word.lower() in norm for ng_word in SOFT_ADULT_EXCLUSION_KEYWORDS)
 
 
 def is_child_friendly_event(
@@ -205,18 +233,25 @@ def is_child_friendly_event(
     if not norm.strip():
         return False
 
-    # 1. 大人向け除外キーワードが含まれている場合は即座に除外
-    if is_excluded_adult_event(title, description, categories):
+    # 1. 飲酒・婚活・明確な年齢制限などのハード除外は最優先で除外
+    if any(ng_word.lower() in norm for ng_word in STRICT_ADULT_EXCLUSION_KEYWORDS):
         return False
 
-    # 2. 子ども・親子・子育て直接キーワード（または「5歳以下無料」等の子ども年齢料金表記）があれば通過
-    for ok_word in CHILD_DIRECT_KEYWORDS:
-        if ok_word.lower() in norm:
-            return True
+    # 2. タイトル自体に子ども・親子向け直接ワードがあれば、投資・ビジネス系ワードを含んでいても通過
+    if _has_child_direct_keyword(title):
+        return True
+
+    # 3. タイトルに子どもワードが無い場合、投資・金融・ビジネス系や大人向け展示を除外
+    if any(ng_word.lower() in norm for ng_word in SOFT_ADULT_EXCLUSION_KEYWORDS):
+        return False
+
+    # 4. 詳細本文・料金欄に子ども・親子直接ワード（または「5歳以下無料」等の子ども年齢料金表記）があれば通過
+    if _has_child_direct_keyword(norm):
+        return True
     if re.search(r"(?:[0-9]|1[0-2])\s*(?:歳|才)(?:以下|未満)", norm):
         return True
 
-    # 3. 全年齢対象のマルシェ・文化イベント・ワークショップ等が含まれていれば通過
+    # 5. 全年齢対象のマルシェ・文化イベント・ワークショップ等が含まれていれば通過
     for cultural_word in ALL_AGES_CULTURAL_KEYWORDS:
         if cultural_word.lower() in norm:
             return True

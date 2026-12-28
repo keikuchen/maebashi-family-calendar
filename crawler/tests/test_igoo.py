@@ -268,6 +268,39 @@ class TestIgooDetailParser(unittest.TestCase):
         self.assertEqual(records[0].address, "前橋市千代田町四丁目1-2")
         self.assertEqual(records[1].address, "前橋市千代田町四丁目1-2")
 
+    def test_child_title_takes_precedence_over_finance_business_soft_exclusions(self) -> None:
+        # タイトルに子ども向けワードがあれば、投資・ビジネス系ワードがあっても通過する
+        self.assertTrue(
+            is_child_friendly_event(
+                title="小学生のための投資セミナー＆お金の仕組みを学ぼう",
+                description="NISAや金融市場の仕組みをわかりやすく体験します。",
+                categories=["学ぶ"],
+            )
+        )
+        self.assertTrue(
+            is_child_friendly_event(
+                title="親子で学ぶキッズ起業セミナー",
+                description="子どもと一緒にビジネス体験！",
+                categories=["体験"],
+            )
+        )
+        # タイトルに子どもワードがなく本文にだけ「こどもNISA」がある大人向け経済講座は除外する
+        self.assertFalse(
+            is_child_friendly_event(
+                title="2027年の経済・市場見通し＆NISA・iDeCo活用法",
+                description="株価・為替・金利の予測。こどもNISAの活用法も解説。",
+                categories=["聴く"],
+            )
+        )
+        # 飲酒・年齢制限などのハード除外はタイトルに子どもワードがあっても除外する
+        self.assertFalse(
+            is_child_friendly_event(
+                title="親子イベント後の大人限定飲み放題ナイト",
+                description="20歳以上限定・お子様連れ不可",
+                categories=["お酒"],
+            )
+        )
+
 
 
 if __name__ == "__main__":
