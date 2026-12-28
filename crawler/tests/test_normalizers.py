@@ -166,6 +166,30 @@ class TestAgeNormalizationAndMatching(unittest.TestCase):
         self.assertFalse(r2.is_age_ambiguous)
         self.assertEqual((r2.min_age_months, r2.max_age_months), (7, 23))
 
+    def test_fee_line_age_exemptions_not_treated_as_target_age(self) -> None:
+        """概要の料金欄にある「5歳以下無料」「小学生 500円」等は対象年齢制限に誤認しないこと"""
+        mochi = normalize_target_age(
+            "",
+            "馬場川通りでもちつき大会を開催します。\n\n料金: 参加費：500円 ※5歳以下無料",
+        )
+        self.assertTrue(mochi.is_age_ambiguous)
+        self.assertIsNone(mochi.min_age_months)
+        self.assertIsNone(mochi.max_age_months)
+
+        play = normalize_target_age(
+            "",
+            "ニュージーランド児童文学の名作朗読劇。\n\n料金: 前売・当日 1000円（小学生 500円）",
+        )
+        self.assertTrue(play.is_age_ambiguous)
+        self.assertIsNone(play.min_age_months)
+        self.assertIsNone(play.max_age_months)
+
+        # 本文中に「未就学児無料」と書かれていても対象年齢制限に誤認しないこと
+        inline_free = normalize_target_age("", "どなたでも参加できます。未就学児無料です。")
+        self.assertTrue(inline_free.is_age_ambiguous)
+        self.assertIsNone(inline_free.min_age_months)
+        self.assertIsNone(inline_free.max_age_months)
+
 
 class TestScheduleRuleExpansion(unittest.TestCase):
     """仕様③（定期開催ルール展開ロジック）の検証"""

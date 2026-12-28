@@ -33,8 +33,9 @@ from .common import (
 
 IGOO_FULLCAL_BASE_URL = "https://www.igoo.info/wp/wp-admin/admin-ajax.php"
 
-# 大人向け・子育て不適合イベントの除外キーワード
-ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
+# 飲酒・ナイトライフ・出会い・年齢制限・ギャンブル等のハード除外キーワード
+# （タイトルに子どもワードが含まれていても安全・適合性の観点から必ず除外する）
+STRICT_ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
     # 飲酒・ナイトライフ関連
     "飲み放題",
     "日本酒",
@@ -59,7 +60,10 @@ ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
     "ちょい飲み",
     "忘年会",
     "大忘年会",
-    # 出会い・年齢制限関連
+    "夜イベント",
+    "夜のまちなか",
+    "語る夜",
+    # 出会い・明確な年齢制限関連
     "婚活",
     "街コン",
     "合コン",
@@ -71,7 +75,19 @@ ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
     "大人限定",
     "未成年不可",
     "お子様連れ不可",
-    # ビジネス・投資・専門セミナー関連
+    # ギャンブル等
+    "麻雀大会",
+    "パチンコ",
+    "競輪予想",
+)
+
+# ビジネス・投資・金融・大人向け展示等のソフト除外キーワード
+# （タイトルに「子ども」「小学生」「親子」等の子ども向け明示ワードがある場合は、
+#   子ども向け金融教育・起業体験等の可能性があるため除外せず通過させる）
+SOFT_ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
+    "大人向け",
+    "大人の女性",
+    "大人の男性",
     "ビジネスセミナー",
     "経営者セミナー",
     "経営戦略",
@@ -83,14 +99,19 @@ ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
     "投資セミナー",
     "資産運用セミナー",
     "確定申告セミナー",
+    "nisa",
+    "ideco",
+    "金融市場",
+    "経済・市場",
     "法人向け",
     "就活セミナー",
     "採用説明会",
     "btob",
-    # ギャンブル等
-    "麻雀大会",
-    "パチンコ",
-    "競輪予想",
+)
+
+# 後方互換用（全大人向け除外キーワードの和集合）
+ADULT_EXCLUSION_KEYWORDS: tuple[str, ...] = (
+    STRICT_ADULT_EXCLUSION_KEYWORDS + SOFT_ADULT_EXCLUSION_KEYWORDS
 )
 
 # 明確に子ども・親子・子育て向けのキーワード
@@ -152,16 +173,48 @@ ALL_AGES_CULTURAL_KEYWORDS: tuple[str, ...] = (
     "体験",
     "コンサート",
     "音楽会",
+    "演奏会",
     "吹奏楽",
     "オーケストラ",
+    "もちつき",
+    "餅つき",
     "キッチンカー",
     "スタンプラリー",
     "公園",
-    # ※「イベント広場」などの会場名だけでは内容不問で一般催事を通過させてしまうため許可ワードに含めない
+    # ※「イベント広場」などの会場名や「入場無料」だけでは大人向け展示・講座も通過するため許可ワードに含めない
     "全年齢",
     "どなたでも",
-    "入場無料",
 )
+
+
+def _has_child_direct_keyword(text: str) -> bool:
+    norm = unicodedata.normalize("NFKC", text or "").lower()
+    if not norm.strip():
+        return False
+    return any(ok_word.lower() in norm for ok_word in CHILD_DIRECT_KEYWORDS)
+
+
+def is_excluded_adult_event(
+    title: str,
+    description: str,
+    categories: list[str],
+) -> bool:
+    """
+    大人向け除外判定:
+    1. 飲酒・婚活・年齢制限等のハード除外ワードに該当する場合は無条件で除外
+    2. タイトルに子ども直接ワード（「子ども」「親子」「小学生」等）が含まれる場合は
+       ビジネス・投資・金融系のソフト除外ワードでは除外しない
+    3. それ以外でソフト除外ワードに該当する場合は除外
+    """
+    combined_raw = " ".join([title or "", description or "", " ".join(categories or [])])
+    norm = unicodedata.normalize("NFKC", combined_raw).lower()
+    if not norm.strip():
+        return False
+    if any(ng_word.lower() in norm for ng_word in STRICT_ADULT_EXCLUSION_KEYWORDS):
+        return True
+    if _has_child_direct_keyword(title):
+        return False
+    return any(ng_word.lower() in norm for ng_word in SOFT_ADULT_EXCLUSION_KEYWORDS)
 
 
 def is_child_friendly_event(
@@ -172,7 +225,7 @@ def is_child_friendly_event(
     """
     igoo のイベント情報（タイトル・説明文・カテゴリ一覧）を検査し、
     子育て世代・親子向けイベント（または全年齢対象のマルシェ・文化イベント等）であれば True、
-    大人向けの飲酒イベント・婚活・ビジネスセミナー等であれば False を返す。
+    大人向けの飲酒イベント・婚活・ビジネス/金融セミナー等であれば False を返す。
     """
     combined_raw = " ".join([title or "", description or "", " ".join(categories or [])])
     norm = unicodedata.normalize("NFKC", combined_raw).lower()
@@ -180,17 +233,25 @@ def is_child_friendly_event(
     if not norm.strip():
         return False
 
-    # 1. 大人向け除外キーワードが含まれている場合は即座に除外
-    for ng_word in ADULT_EXCLUSION_KEYWORDS:
-        if ng_word.lower() in norm:
-            return False
+    # 1. 飲酒・婚活・明確な年齢制限などのハード除外は最優先で除外
+    if any(ng_word.lower() in norm for ng_word in STRICT_ADULT_EXCLUSION_KEYWORDS):
+        return False
 
-    # 2. 子ども・親子・子育て直接キーワードが含まれていれば通過
-    for ok_word in CHILD_DIRECT_KEYWORDS:
-        if ok_word.lower() in norm:
-            return True
+    # 2. タイトル自体に子ども・親子向け直接ワードがあれば、投資・ビジネス系ワードを含んでいても通過
+    if _has_child_direct_keyword(title):
+        return True
 
-    # 3. 全年齢対象のマルシェ・文化イベント・ワークショップ等が含まれていれば通過
+    # 3. タイトルに子どもワードが無い場合、投資・金融・ビジネス系や大人向け展示を除外
+    if any(ng_word.lower() in norm for ng_word in SOFT_ADULT_EXCLUSION_KEYWORDS):
+        return False
+
+    # 4. 詳細本文・料金欄に子ども・親子直接ワード（または「5歳以下無料」等の子ども年齢料金表記）があれば通過
+    if _has_child_direct_keyword(norm):
+        return True
+    if re.search(r"(?:[0-9]|1[0-2])\s*(?:歳|才)(?:以下|未満)", norm):
+        return True
+
+    # 5. 全年齢対象のマルシェ・文化イベント・ワークショップ等が含まれていれば通過
     for cultural_word in ALL_AGES_CULTURAL_KEYWORDS:
         if cultural_word.lower() in norm:
             return True
@@ -445,8 +506,8 @@ def collect_igoo_fullcal_json(
 
         plain_desc = _strip_html(desc_html)
 
-        # 大人向け飲酒・婚活・ビジネスイベントを除外し、子ども・親子・ファミリー向けを通す
-        if not is_child_friendly_event(title=title, description=plain_desc, categories=categories):
+        # 第1段階（詳細取得前）: タイトル・簡易説明だけで明確に大人向け（忘年会・婚活・投資等）と分かるものを除外
+        if is_excluded_adult_event(title=title, description=plain_desc, categories=categories):
             continue
 
         start_date = _parse_iso_date(start_raw)
@@ -465,6 +526,11 @@ def collect_igoo_fullcal_json(
         if not expanded_dates:
             continue
 
+        # 詳細取得を無効化している場合のみタイトルベースで判定
+        if not fetch_details:
+            if not is_child_friendly_event(title=title, description=plain_desc, categories=categories):
+                continue
+
         # 個別イベント詳細ページから時間・内容・料金・申込方法を取得（同一URLはキャッシュ）
         detail: Optional[IgooEventDetail] = None
         if fetch_details:
@@ -478,11 +544,20 @@ def collect_igoo_fullcal_json(
                     detail_cache[event_url] = None
             detail = detail_cache[event_url]
 
-        # 詳細ページに大人向け限定ワードが含まれる場合も再フィルタする
-        if detail and detail.content_text:
+            # 第2段階（本判定）: タイトル＋詳細本文＋対象年齢＋料金欄を含めて子ども・ファミリー向けかを判定
+            detail_blob = " ".join(
+                part
+                for part in (
+                    plain_desc,
+                    detail.content_text if detail else "",
+                    detail.target_age_text if detail else "",
+                    detail.fee_text if detail else "",
+                )
+                if part
+            )
             if not is_child_friendly_event(
                 title=title,
-                description=f"{plain_desc} {detail.content_text}",
+                description=detail_blob,
                 categories=categories,
             ):
                 continue
@@ -492,9 +567,9 @@ def collect_igoo_fullcal_json(
         start_time = (detail.start_time if detail and detail.start_time else None) or cal_start_time
         end_time = (detail.end_time if detail and detail.end_time else None) or cal_end_time
 
-        venue_candidate = raw_venue
+        venue_candidate = " ".join(raw_venue.split())
         if (not venue_candidate or venue_candidate == "前橋まちなか") and detail and detail.venue_text:
-            venue_candidate = detail.venue_text.splitlines()[0].strip()
+            venue_candidate = " ".join(detail.venue_text.splitlines()[0].split())
 
         facility = resolve_facility(venue_candidate)
         venue_name = facility.official_name if facility else venue_candidate
