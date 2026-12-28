@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T00:56:02+09:00",
+  "generatedAt": "2026-12-28T11:38:07+09:00",
   "windowStart": "2026-12-14",
   "windowEnd": "2027-03-28",
   "sourceCounts": {
-    "maebashi_city_hp": 38,
+    "maebashi_city_hp": 39,
     "kosodate_hiroba": 6,
-    "igoo": 7
+    "igoo": 8
   },
   "errors": [],
   "events": [
@@ -220,6 +220,30 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.igoo.info/events/event/7878/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "62278cc4-289d-5247-b2eb-617c12d49c23",
+      "facilityId": null,
+      "dedupKey": "前橋中央通り商店街:2027-01-09:any:昼から風街夕やけマルシェin中央",
+      "title": "〈昼から〉風街夕やけマルシェ in 中央通り",
+      "summary": "カテゴリ: くつろぐ・遊ぶ・まちなか / 会場: 前橋中央通り商店街 / 詳細はまえばし igoo のイベントページをご確認ください。",
+      "eventDate": "2027-01-09",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋中央通り商店街",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "話す",
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7949/",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -866,6 +890,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/noseibu/nosei/oshirase/23339.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "b697eef4-883e-5070-93a3-c6a3fcfe1907",
+      "facilityId": null,
+      "dedupKey": "城南公民館:2027-02-28:any:ぬいぐるみのおとまり会",
+      "title": "【城南公民館】ぬいぐるみのおとまり会",
+      "summary": "区分: こども・教育 / 会場: 城南公民館 / 事前申込が必要です。詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-02-28",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "城南公民館",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": true,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/jounan/gyomu/1/52015.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
