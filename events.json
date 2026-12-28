@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T19:58:29+09:00",
+  "generatedAt": "2026-12-28T09:45:00+09:00",
   "windowStart": "2026-12-01",
   "windowEnd": "2027-02-28",
   "sourceCounts": {
-    "maebashi_city_hp": 14,
-    "maebashi_city_kosodate_updates": 4,
+    "maebashi_city_hp": 15,
+    "maebashi_city_kosodate_updates": 6,
     "kosodate_hiroba": 13,
     "maebashi_jidokan_pdf": 126,
     "shakyo_kosodate_salon_pdf": 93,
-    "igoo": 22
+    "igoo": 23
   },
   "preservedCounts": {},
   "errors": [],
@@ -1045,10 +1045,10 @@
       "endTime": "16:00",
       "venueName": "前橋市中央公民館",
       "address": "前橋市本町二丁目12番1号",
-      "minAgeMonths": 0,
-      "maxAgeMonths": 143,
-      "isAgeAmbiguous": false,
-      "targetAgeRawText": "小学生以下は保護者同伴でお願いします",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
       "requiresReservation": false,
       "tags": [
         "話す",
@@ -2357,10 +2357,10 @@
       "endTime": "17:00",
       "venueName": "紺屋町広場（馬場川通り）",
       "address": "前橋市千代田町四丁目1-2",
-      "minAgeMonths": 0,
-      "maxAgeMonths": 71,
-      "isAgeAmbiguous": false,
-      "targetAgeRawText": "5歳以下無料",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
       "requiresReservation": false,
       "tags": [
         "話す"
@@ -4178,6 +4178,32 @@
       "isCancelled": false
     },
     {
+      "id": "def27aa0-c81d-5458-b367-09de5420fc03",
+      "facilityId": null,
+      "dedupKey": "昌賢学園まえばしホール前橋市民文化会館大ホール:2027-01-23:1415:前橋ニューイヤーコンサート山中千",
+      "title": "前橋ニューイヤーコンサート 「山中千尋トリオ ジャズ・ライブ2027」",
+      "summary": "群馬県桐生市出身で、現在ではニューヨークを拠点に世界で活躍する、日本が誇る女性ジャズ・ピアニスト山中千尋。\nリリースされたアルバムは、すべて国内のあらゆるJAZZチャートで1位を獲得。米メジャー・レーベルのデッカ・レコードとも契約を果たし、全米デビューも飾った、ダイナミズムと超絶技巧、ジャズの伝統と斬新なアレンジを併せ持つ、今まさに活動の絶頂期を迎えているピアニスト。\nその山中千尋が、凄腕のベーシスト・ドラマーを迎え珠玉のジャズ・ライブをお届けします。\n皆様、ぜひご期待ください。\n\n時間: 開場/14:15 / 開演/15:00\n料金: 1前橋市内在住・在学・在勤 【金額】1,500円 ※会館窓口のみ購入可能 ※ご予約、ご郵送の対応はできません 【期間】12月28日(月)17:00まで 【その他】購入時に前橋市内の在住、在学、在勤を証明できる証明書を必ずご提示してください。 2昌賢学園まえばしホール(前橋市民文化会館)メンバーズ 【金額】1,500円 【期間】12月28日(月)23:59まで 3小学生~18歳以下 【金額】無料 ※会館窓口のみ受渡可能 【期間】R9年1月22日(金)17:00まで 4 3に同伴する大人 【金額】1...",
+      "eventDate": "2027-01-23",
+      "startTime": "14:15",
+      "endTime": null,
+      "venueName": "昌賢学園まえばしホール(前橋市民文化会館)大ホール",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": null,
+      "tags": [
+        "聴く",
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7951/",
+      "subSourceUrls": [
+        "https://www.instagram.com/maeshibun4321/"
+      ],
+      "isCancelled": false
+    },
+    {
       "id": "9674b528-8888-599b-8851-b6e3e59e76de",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-01-24:1000:共愛学園前橋国際大学短期大学部中",
@@ -4244,6 +4270,30 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "2b00e0b4-eec4-5a3b-ad6f-e993eb2f756e",
+      "facilityId": "eimei_kominkan",
+      "dedupKey": "eimei_kominkan:2027-01-25:1000:えいめいきょうあい",
+      "title": "えいめいきょうあい子育てひろば",
+      "summary": "『おやこで楽しむ 声楽コンサート』\n日 時 令和9年月25日(月曜日)午前10時から(1時間程度)\n会 場 永明公民館 ホール\n永明公民館で活動する女性コーラスグループ\n「クールドママン」によるミニ・コンサートです。\nいすに座っていられなくても大丈夫。\n最も身近な「声」による美しい音楽をおやこで\nいっしょに楽しみませんか。\n心に響くハーモニーをお届けします。\n『おやこイングリッシュ!』\n日 時 令和9年2月1日(月曜日) 午前10時から午前11時30分(予定)\n会 場 永明公民館 ホール\nバレンタインパーティーを楽しみながら\n歌って♪あそんで♪えいごにチャレンジ!\nおやこで楽しく英語に親しめる\nプログラムをご用意しました!\nもちろん英語が初めてでも大歓迎!\n\n定員: 先着 声楽コンサート 25組 おやこイングリッシュ 25組\n費用: 無料\n申込: 12月26日(土曜日)から 01月25日(月曜日) 声楽コンサート 1月21日まで おやこイングリッシュ 1月25日までに 申込みフォームからお申し込みください。",
+      "eventDate": "2027-01-25",
+      "startTime": "10:00",
+      "endTime": null,
+      "venueName": "永明公民館",
+      "address": "前橋市上大島町930番地1",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就学児と保護者",
+      "requiresReservation": true,
+      "tags": [
+        "話す",
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/2/4/1/49339.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -4759,6 +4809,30 @@
         "https://www.instagram.com/akagi_white_week/",
         "https://www.instagram.com/maebashi_trip/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "90e9f527-2026-5896-aa61-3d114135c92c",
+      "facilityId": "eimei_kominkan",
+      "dedupKey": "eimei_kominkan:2027-02-01:1000:えいめいきょうあい",
+      "title": "えいめいきょうあい子育てひろば",
+      "summary": "『おやこで楽しむ 声楽コンサート』\n日 時 令和9年月25日(月曜日)午前10時から(1時間程度)\n会 場 永明公民館 ホール\n永明公民館で活動する女性コーラスグループ\n「クールドママン」によるミニ・コンサートです。\nいすに座っていられなくても大丈夫。\n最も身近な「声」による美しい音楽をおやこで\nいっしょに楽しみませんか。\n心に響くハーモニーをお届けします。\n『おやこイングリッシュ!』\n日 時 令和9年2月1日(月曜日) 午前10時から午前11時30分(予定)\n会 場 永明公民館 ホール\nバレンタインパーティーを楽しみながら\n歌って♪あそんで♪えいごにチャレンジ!\nおやこで楽しく英語に親しめる\nプログラムをご用意しました!\nもちろん英語が初めてでも大歓迎!\n\n定員: 先着 声楽コンサート 25組 おやこイングリッシュ 25組\n費用: 無料\n申込: 12月26日(土曜日)から 01月25日(月曜日) 声楽コンサート 1月21日まで おやこイングリッシュ 1月25日までに 申込みフォームからお申し込みください。",
+      "eventDate": "2027-02-01",
+      "startTime": "10:00",
+      "endTime": null,
+      "venueName": "永明公民館",
+      "address": "前橋市上大島町930番地1",
+      "minAgeMonths": 0,
+      "maxAgeMonths": 71,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "未就学児と保護者",
+      "requiresReservation": true,
+      "tags": [
+        "話す",
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/2/4/1/49339.html",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -5504,10 +5578,10 @@
       "endTime": null,
       "venueName": "前橋市芸術文化れんが蔵",
       "address": null,
-      "minAgeMonths": 72,
-      "maxAgeMonths": 143,
-      "isAgeAmbiguous": false,
-      "targetAgeRawText": "小学生 500円)",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
       "requiresReservation": null,
       "tags": [
         "見る",
@@ -6530,6 +6604,29 @@
       "subSourceUrls": [
         "https://www.instagram.com/maebashi_kodomo_kosodate/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "bde8e157-2d70-5bf4-b94f-8fe859549107",
+      "facilityId": "jounan_kominkan",
+      "dedupKey": "jounan_kominkan:2027-02-28:any:ぬいぐるみのおとまり会",
+      "title": "【城南公民館】ぬいぐるみのおとまり会",
+      "summary": "みんなで一緒に読み聞かせを楽しんだあと、ぬいぐるみは公民館に宿泊。後日、ぬいぐるみがお泊まりを楽しむ写真と一緒に、おすすめの本を貸し出します。\n\n定員: 先着 10人\n費用: 無料\n持ち物: ぬいぐるみ ※身長30cmくらいまで。1人ひとつ\n申込: 01月04日(月曜日)から 02月12日(金曜日)",
+      "eventDate": "2027-02-28",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "城南公民館",
+      "address": "前橋市二之宮町1320番地1",
+      "minAgeMonths": 36,
+      "maxAgeMonths": 95,
+      "isAgeAmbiguous": false,
+      "targetAgeRawText": "前橋市に在住の 3 歳から小学 2 年生 ※ぬいぐるみを預けることにご了承いただける方",
+      "requiresReservation": true,
+      "tags": [
+        "聴く"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/jounan/gyomu/1/52015.html",
+      "subSourceUrls": [],
       "isCancelled": false
     }
   ]
