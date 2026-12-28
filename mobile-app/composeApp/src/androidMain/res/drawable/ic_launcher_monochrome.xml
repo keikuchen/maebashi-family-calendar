@@ -26,7 +26,7 @@
     <!-- Parent silhouette -->
     <path
         android:fillColor="#000000"
-        android:pathData="M39.9,50.2 A3.9,3.9 0 1,0 47.7,50.2 A3.9,3.9 0 1,0 39.9,50.2 Z" />
+        android:pathData="M39.7,51.6 A4.1,4.1 0 1,0 47.9,51.6 A4.1,4.1 0 1,0 39.7,51.6 Z" />
     <path
         android:fillColor="#000000"
         android:pathData="M38.0,73.2 L39.8,60.4 C40.1,57.9 41.7,56.6 43.8,56.6 C45.9,56.6 47.5,57.9 48.0,60.2 L49.6,73.2 Z" />
@@ -38,7 +38,7 @@
 
     <!-- Joined hands bridge -->
     <path
-        android:pathData="M46.5,60.6 Q53.5,65.8 61.2,63.2"
+        android:pathData="M46.5,60.6 Q51.5,64.8 56.2,63.9"
         android:strokeColor="#000000"
         android:strokeLineCap="round"
         android:strokeWidth="3.2" />
@@ -46,10 +46,15 @@
     <!-- Child silhouette -->
     <path
         android:fillColor="#000000"
-        android:pathData="M60.9,55.2 A3.3,3.3 0 1,0 67.5,55.2 A3.3,3.3 0 1,0 60.9,55.2 Z" />
+        android:pathData="M60.7,56.2 A3.5,3.5 0 1,0 67.7,56.2 A3.5,3.5 0 1,0 60.7,56.2 Z" />
     <path
         android:fillColor="#000000"
         android:pathData="M59.8,73.2 L61.0,63.6 C61.3,61.5 62.5,60.5 64.2,60.5 C65.9,60.5 67.1,61.5 67.4,63.6 L68.6,73.2 Z" />
+    <path
+        android:pathData="M61.8,63.7 Q59.0,64.4 56.2,63.9"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.0" />
     <path
         android:pathData="M66.6,63.7 L70.5,59.6"
         android:strokeColor="#000000"

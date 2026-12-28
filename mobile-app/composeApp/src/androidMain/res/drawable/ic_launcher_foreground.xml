@@ -34,7 +34,7 @@
     <!-- Parent silhouette (brand green) -->
     <path
         android:fillColor="#2E7D5B"
-        android:pathData="M39.8,50.2 A4.0,4.0 0 1,0 47.8,50.2 A4.0,4.0 0 1,0 39.8,50.2 Z" />
+        android:pathData="M39.6,51.6 A4.2,4.2 0 1,0 48.0,51.6 A4.2,4.2 0 1,0 39.6,51.6 Z" />
     <path
         android:fillColor="#2E7D5B"
         android:pathData="M37.8,73.8 L39.8,60.4 C40.1,57.9 41.7,56.6 43.8,56.6 C45.9,56.6 47.5,57.9 48.0,60.2 L49.8,73.8 Z" />
@@ -54,7 +54,7 @@
     <!-- Child silhouette (warm orange) -->
     <path
         android:fillColor="#E67E22"
-        android:pathData="M60.8,55.2 A3.4,3.4 0 1,0 67.6,55.2 A3.4,3.4 0 1,0 60.8,55.2 Z" />
+        android:pathData="M60.6,56.2 A3.6,3.6 0 1,0 67.8,56.2 A3.6,3.6 0 1,0 60.6,56.2 Z" />
     <path
         android:fillColor="#E67E22"
         android:pathData="M59.6,73.8 L61.0,63.6 C61.3,61.5 62.5,60.5 64.2,60.5 C65.9,60.5 67.1,61.5 67.4,63.6 L68.8,73.8 Z" />
