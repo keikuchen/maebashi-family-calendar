@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T11:38:07+09:00",
-  "windowStart": "2026-12-14",
-  "windowEnd": "2027-03-28",
+  "generatedAt": "2026-12-29T04:51:57+09:00",
+  "windowStart": "2026-12-15",
+  "windowEnd": "2027-03-29",
   "sourceCounts": {
-    "maebashi_city_hp": 39,
+    "maebashi_city_hp": 56,
     "kosodate_hiroba": 6,
     "igoo": 8
   },
@@ -103,29 +103,6 @@
         "動く"
       ],
       "primarySourceUrl": "https://www.igoo.info/events/event/7888/",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
-    {
-      "id": "ea6a8f96-6e7c-546e-9beb-96b8f8dfd35d",
-      "facilityId": "chuo_kominkan",
-      "dedupKey": "chuo_kominkan:2026-12-28:any:中公書初め塾27日から申込開始",
-      "title": "【中央公民館】「中公書初め塾」開催のお知らせ(11月27日から申込開始)",
-      "summary": "区分: こども・教育 / 会場: 前橋市中央公民館 3階ホール / 事前申込が必要です。詳細は前橋市公式ページをご確認ください。",
-      "eventDate": "2026-12-28",
-      "startTime": null,
-      "endTime": null,
-      "venueName": "前橋市中央公民館",
-      "address": "前橋市本町二丁目12番1号",
-      "minAgeMonths": null,
-      "maxAgeMonths": null,
-      "isAgeAmbiguous": true,
-      "targetAgeRawText": "対象年齢表記なし",
-      "requiresReservation": true,
-      "tags": [
-        "話す"
-      ],
-      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/oshirase/38719.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -317,6 +294,75 @@
       "isCancelled": false
     },
     {
+      "id": "77682533-0dcc-5a3f-abda-8b5c5ac12dcc",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-16:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-16",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "c95c7a75-77e8-5c7c-87f9-7666f136e597",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-17:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-17",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "3badaa87-8b79-53d1-aa5b-a2d16661b1ec",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-18:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-18",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "f63bfb16-f399-58c9-b092-fc8eaec3184c",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2027-01-18:any:保育の仕事相談コーナー",
@@ -363,6 +409,75 @@
       "isCancelled": false
     },
     {
+      "id": "46e61719-1dff-5706-9aca-681314583e4b",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-19:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-19",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "c43e7e43-467c-54c5-8092-01f7b9d50104",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-20:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-20",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "4b213ce9-4a90-5496-8560-0b1b403ec969",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-21:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-21",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "6be8ee83-9a58-5aad-8afa-beb7c063a2e3",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2027-01-21:any:親子睡眠",
@@ -382,6 +497,52 @@
         "話す"
       ],
       "primarySourceUrl": "https://kosodate-hiroba.jp/events/%e8%a6%aa%e5%ad%90%e7%9d%a1%e7%9c%a0%e8%ac%9b%e5%ba%a7-42/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "e805aa15-cb1d-5808-b402-82fbe99a10a7",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-22:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-22",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "c8f23289-de79-59b0-afb3-9869fe433f17",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-23:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-23",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -456,6 +617,29 @@
       "isCancelled": false
     },
     {
+      "id": "230ea9d7-4a3d-5819-9029-f226b28b6f82",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-24:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-24",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "e301dad9-2afb-5f57-ab4e-73df24294893",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2027-01-25:any:子育て相談",
@@ -526,6 +710,29 @@
       "isCancelled": false
     },
     {
+      "id": "69959759-3b60-56b5-b6f8-b9db3ed2d418",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-30:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-30",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "604dc1e8-9fcc-5e82-a92d-fff45cfe4973",
       "facilityId": null,
       "dedupKey": "前橋市富士見町赤城山の大沼湖畔周辺:2027-01-31:any:akagiwhiteweek",
@@ -545,6 +752,98 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/fujimi/gyomu/4/2189.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "bf404c88-76ef-5b32-b358-01c4b21462ea",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-31:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-01-31",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "417e5a4a-bc00-554e-870e-c23c07859cc4",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-01:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-02-01",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "2563876c-e11b-5354-9ce7-47a71fa9cb62",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-02:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-02-02",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "91d30465-4085-5a66-883e-d155b5e31d03",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-03:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-02-03",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -572,6 +871,29 @@
       "isCancelled": false
     },
     {
+      "id": "15efc51e-af83-51d3-8c86-cb65c09d976d",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-04:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-02-04",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "e8817543-ac77-5dd0-9a83-923a351c4e43",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-02-05:any:ベビープログラムbpをします",
@@ -595,6 +917,29 @@
       "isCancelled": false
     },
     {
+      "id": "488f9755-dd9a-5012-929c-8502a3bdff14",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-05:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-02-05",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "06002563-062b-5438-8fa4-58921be62a58",
       "facilityId": null,
       "dedupKey": "前橋市富士見町赤城山の大沼湖畔周辺:2027-02-06:any:akagiwhiteweek",
@@ -614,6 +959,52 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/shimin/fujimi/gyomu/4/2189.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "d740116f-28d9-5d64-b74a-1c618b16fe4e",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-06:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-02-06",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "0556d83a-2f27-5c41-806e-5d021d4448df",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-07:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "区分: 文化・芸術 / 会場: 前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー) / 詳細は前橋市公式ページをご確認ください。",
+      "eventDate": "2027-02-07",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
