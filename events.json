@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T09:45:00+09:00",
+  "generatedAt": "2026-12-28T23:08:42+09:00",
   "windowStart": "2026-12-01",
   "windowEnd": "2027-02-28",
   "sourceCounts": {
-    "maebashi_city_hp": 15,
+    "maebashi_city_hp": 32,
     "maebashi_city_kosodate_updates": 6,
     "kosodate_hiroba": 13,
     "maebashi_jidokan_pdf": 126,
     "shakyo_kosodate_salon_pdf": 93,
-    "igoo": 23
+    "igoo": 24
   },
   "preservedCounts": {},
   "errors": [],
@@ -666,7 +666,7 @@
       "id": "949e7ca1-fb7e-542d-bebe-9dc2b73608bd",
       "facilityId": null,
       "dedupKey": "前橋市芸術文化れんが蔵:2026-12-10:1000:onthetablegrocer",
-      "title": "on the table”Grocery Vol.6′′",
+      "title": "on the table Grocery Vol.6",
       "summary": "クラフト・フード・ワークショップ\n1日だけの小さなクリスマスマーケット\n平日開催なのでお一人様でものんびりご来場頂けます\n\n料金: 入場料無料 ワークショップは有料\n申込・受付: ワークショップの申し込みは 各出店者様へご確認ください",
       "eventDate": "2026-12-10",
       "startTime": "10:00",
@@ -681,10 +681,10 @@
       "tags": [
         "作る"
       ],
-      "primarySourceUrl": "https://www.igoo.info/events/event/7852/",
+      "primarySourceUrl": "https://www.igoo.info/events/event/7814/",
       "subSourceUrls": [
         "https://www.instagram.com/o_on.the.table/",
-        "https://www.igoo.info/events/event/7814/"
+        "https://www.igoo.info/events/event/7852/"
       ],
       "isCancelled": false
     },
@@ -2209,29 +2209,6 @@
       "isCancelled": false
     },
     {
-      "id": "a67f54a4-731d-5d8f-ad00-3750e9954cdf",
-      "facilityId": "chuo_kominkan",
-      "dedupKey": "chuo_kominkan:2026-12-28:1000:中公書初め塾27日から申込開始",
-      "title": "【中央公民館】「中公書初め塾」開催のお知らせ(11月27日から申込開始)",
-      "summary": "小学3年生から6年生集まれ!\n「中公書初め塾」を開催します。\n中央公民館をいつも利用している書道団体の皆さんがお手伝いしてくれます。\nみんなで仲良く楽しく書初めをしませんか?\n日時:令和8年12月28日(月曜日)10時~12時\n受付:9時30分から\n場所:前橋市中央公民館3階 ホール\n\n定員: 抽選 50人\n費用: 無料\n持ち物: 書道用具(筆・下敷き・文鎮・すずり・墨汁) 清書用書初め用紙・手本・古新聞・ごみ袋 ビニールシートなど床に敷くもの ※練習用書初め用紙は公民館で用意します。\n申込: 令和8年12月11日(金曜日)まで(定員を超えた場合は抽選) ※抽選結果は12月16日(水曜日)以降に案内を郵送します。",
-      "eventDate": "2026-12-28",
-      "startTime": "10:00",
-      "endTime": "12:00",
-      "venueName": "前橋市中央公民館",
-      "address": "前橋市本町二丁目12番1号",
-      "minAgeMonths": 96,
-      "maxAgeMonths": 143,
-      "isAgeAmbiguous": false,
-      "targetAgeRawText": "市内に在住の小学校3年生～6年生",
-      "requiresReservation": true,
-      "tags": [
-        "作る"
-      ],
-      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/chuokominkan/oshirase/38719.html",
-      "subSourceUrls": [],
-      "isCancelled": false
-    },
-    {
       "id": "1e99cf61-efb6-59ac-8dad-5950bc1a3ce1",
       "facilityId": null,
       "dedupKey": "ふじみ老人福祉センター体操室:2026-12-28:1000:event",
@@ -2839,6 +2816,32 @@
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/material/files/group/187/oodomo91.pdf",
       "subSourceUrls": [
         "https://www.instagram.com/maebashi_kodomo_kosodate/"
+      ],
+      "isCancelled": false
+    },
+    {
+      "id": "db0b331f-9a54-5c65-a6b3-38e252d5006e",
+      "facilityId": "chuo_dori_shotengai",
+      "dedupKey": "chuo_dori_shotengai:2027-01-09:1300:昼から風街夕やけマルシェin中央",
+      "title": "〈昼から〉風街夕やけマルシェ in 中央通り",
+      "summary": "新年一発目の夕やけマルシェは\n〈昼から〉開催しちゃいます。\n–\n本年は大変お世話になりました。2027年も「風街夕やけマルシェ」をよろしくお願いします。さて、2026年に引き続き2027年一発目の夕やけマルシェは【前橋初市まつり】と同じ日に、昼から開催します。初市まつりでだるまをお迎えした後は、中央通り商店街でゆっくり楽しんでいってくださいね。みなさまのお越しをお待ちしております。\n\n料金: 入場無料 *物品の購入等には料金がかかります。\n申込・受付: なし(会場へお越しください)",
+      "eventDate": "2027-01-09",
+      "startTime": "13:00",
+      "endTime": "19:30",
+      "venueName": "前橋中央通り商店街",
+      "address": "前橋市千代田町二丁目",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "話す",
+        "動く"
+      ],
+      "primarySourceUrl": "https://www.igoo.info/events/event/7949/",
+      "subSourceUrls": [
+        "https://www.instagram.com/info.kmym/"
       ],
       "isCancelled": false
     },
@@ -3451,6 +3454,52 @@
       "isCancelled": false
     },
     {
+      "id": "77682533-0dcc-5a3f-abda-8b5c5ac12dcc",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-16:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-01-16",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "c95c7a75-77e8-5c7c-87f9-7666f136e597",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-17:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-01-17",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "9d5b0a3b-5466-54dc-a07e-d92c152ba333",
       "facilityId": "genki21_hiroba",
       "dedupKey": "genki21_hiroba:2027-01-18:1000:保育の仕事相談コーナー",
@@ -3619,6 +3668,29 @@
       "isCancelled": false
     },
     {
+      "id": "3badaa87-8b79-53d1-aa5b-a2d16661b1ec",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-18:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-01-18",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "5c1e83b9-b232-549c-9e3c-a4eafdc93c39",
       "facilityId": "motosoja_service_center",
       "dedupKey": "motosoja_service_center:2027-01-19:1000:子育てかえるっ子",
@@ -3742,6 +3814,29 @@
       "isCancelled": false
     },
     {
+      "id": "46e61719-1dff-5706-9aca-681314583e4b",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-19:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-01-19",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "09d07985-4675-5743-9fd2-6f8981a2bb19",
       "facilityId": "ootomo_jidoukan",
       "dedupKey": "ootomo_jidoukan:2027-01-19:any:寝相deアート",
@@ -3836,6 +3931,29 @@
       "subSourceUrls": [
         "https://www.instagram.com/maebashi_kodomo_kosodate/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "c43e7e43-467c-54c5-8092-01f7b9d50104",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-20:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-01-20",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -3937,6 +4055,29 @@
       "isCancelled": false
     },
     {
+      "id": "4b213ce9-4a90-5496-8560-0b1b403ec969",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-21:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-01-21",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "012e4ad8-0ba5-5ef5-9ff5-c22b94fed9b3",
       "facilityId": "asakura_jidoukan",
       "dedupKey": "asakura_jidoukan:2027-01-22:1030:あそぼ手型をとろう",
@@ -4004,6 +4145,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/5_1/2_1/7/51863.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "e805aa15-cb1d-5808-b402-82fbe99a10a7",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-22:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-01-22",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -4204,10 +4368,33 @@
       "isCancelled": false
     },
     {
+      "id": "c8f23289-de79-59b0-afb3-9869fe433f17",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-23:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-01-23",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "9674b528-8888-599b-8851-b6e3e59e76de",
       "facilityId": "chuo_kominkan",
       "dedupKey": "chuo_kominkan:2027-01-24:1000:共愛学園前橋国際大学短期大学部中",
-      "title": "共愛学園前橋国際大学短期大学部・中央公民館連携講座「ハンドベル演奏~みんなで奏でる音の響き~」",
+      "title": "【定員につき募集終了】共愛学園前橋国際大学短期大学部・中央公民館連携講座「ハンドベル演奏~みんなで奏でる音の響き~」",
       "summary": "楽譜が読めなくても大丈夫!ハンドベルの体験を通して、音色や響きの面白さを感じ、みんなで音を合わせる楽しさを体験します。\n\n定員: 先着 8組\n費用: 無料\n申込: 12月25日(金曜日)から 01月23日(土曜日)",
       "eventDate": "2027-01-24",
       "startTime": "10:00",
@@ -4224,6 +4411,29 @@
         "話す"
       ],
       "primarySourceUrl": "https://www.city.maebashi.gunma.jp/kosodate_kyoiku/5_1/2_1/11/49622.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "230ea9d7-4a3d-5819-9029-f226b28b6f82",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-24:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-01-24",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -4786,6 +4996,29 @@
       "isCancelled": false
     },
     {
+      "id": "69959759-3b60-56b5-b6f8-b9db3ed2d418",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-30:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-01-30",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "14eddb54-d437-5475-9f0b-cee9369cac6e",
       "facilityId": null,
       "dedupKey": "前橋市富士見町赤城山の大沼湖畔周辺:2027-01-31:1000:akagiwhiteweek",
@@ -4809,6 +5042,29 @@
         "https://www.instagram.com/akagi_white_week/",
         "https://www.instagram.com/maebashi_trip/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "bf404c88-76ef-5b32-b358-01c4b21462ea",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-01-31:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-01-31",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -4858,6 +5114,29 @@
       "subSourceUrls": [
         "https://www.instagram.com/maebashi_kodomo_kosodate/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "417e5a4a-bc00-554e-870e-c23c07859cc4",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-01:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-02-01",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
@@ -4936,6 +5215,29 @@
       "isCancelled": false
     },
     {
+      "id": "2563876c-e11b-5354-9ce7-47a71fa9cb62",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-02:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-02-02",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "26383087-c0fe-5e83-8a87-703b004adef0",
       "facilityId": "asakura_jidoukan",
       "dedupKey": "asakura_jidoukan:2027-02-02:any:親子リトミックa",
@@ -4980,6 +5282,29 @@
         "聴く"
       ],
       "primarySourceUrl": "https://www.igoo.info/events/event/7932/",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
+      "id": "91d30465-4085-5a66-883e-d155b5e31d03",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-03:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-02-03",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
       "subSourceUrls": [],
       "isCancelled": false
     },
@@ -5060,6 +5385,29 @@
       "isCancelled": false
     },
     {
+      "id": "15efc51e-af83-51d3-8c86-cb65c09d976d",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-04:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-02-04",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "ce8aa17e-2c6e-5b27-ada9-9819203d16de",
       "facilityId": "ootomo_jidoukan",
       "dedupKey": "ootomo_jidoukan:2027-02-04:any:赤ちゃん体幹運動b",
@@ -5108,6 +5456,29 @@
       "isCancelled": false
     },
     {
+      "id": "488f9755-dd9a-5012-929c-8502a3bdff14",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-05:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-02-05",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "ff730d45-e825-5fe0-b0e2-99aa115beb3e",
       "facilityId": null,
       "dedupKey": "前橋市富士見町赤城山の大沼湖畔周辺:2027-02-06:1000:akagiwhiteweek",
@@ -5134,6 +5505,29 @@
       "isCancelled": false
     },
     {
+      "id": "d740116f-28d9-5d64-b74a-1c618b16fe4e",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-06:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-02-06",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
+      "isCancelled": false
+    },
+    {
       "id": "45a7b936-8471-5f8a-965c-357f1be575c8",
       "facilityId": "shimokoide_jidoukan",
       "dedupKey": "shimokoide_jidoukan:2027-02-06:any:親子スポーツチャンバラ",
@@ -5156,6 +5550,29 @@
       "subSourceUrls": [
         "https://www.instagram.com/maebashi_kodomo_kosodate/"
       ],
+      "isCancelled": false
+    },
+    {
+      "id": "0556d83a-2f27-5c41-806e-5d021d4448df",
+      "facilityId": null,
+      "dedupKey": "前橋会場総社歴史資料館高崎会場高崎シティギャラリー:2027-02-07:any:前橋高崎連携事業文化財展土の中の",
+      "title": "令和8年度前橋・高崎連携事業文化財展「土の中の装い〜昔むかしのおしゃれ事情〜」を開催します!",
+      "summary": "前橋・高崎連携事業文化財展は、両市出土の文化財を広く紹介する企画展です。\n20回目となる今年は、両市の遺跡から出土した装身具や化粧道具、身だしなみに関わる資料をご紹介します。\n縄文時代の土製耳飾りをはじめ、古墳時代の勾玉や古代の腰帯具、江戸時代の化粧道具など、縄文時代から近現代までの資料を分かりやすく展示をします。\n来場者にはスタンプで飾るオリジナルカレンダーをプレゼント!\nお子様も大人の方もぜひご来場ください♪\n\n定員: なし\n申込: 不要",
+      "eventDate": "2027-02-07",
+      "startTime": null,
+      "endTime": null,
+      "venueName": "前橋会場:総社歴史資料館(高崎会場:高崎シティギャラリー)",
+      "address": null,
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "isAgeAmbiguous": true,
+      "targetAgeRawText": "対象年齢表記なし",
+      "requiresReservation": false,
+      "tags": [
+        "見る"
+      ],
+      "primarySourceUrl": "https://www.city.maebashi.gunma.jp/soshiki/kyoiku/bunkazaihogo/oshirase/47800.html",
+      "subSourceUrls": [],
       "isCancelled": false
     },
     {
