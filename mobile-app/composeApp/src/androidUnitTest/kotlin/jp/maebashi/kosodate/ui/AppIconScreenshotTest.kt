@@ -1,10 +1,12 @@
 package jp.maebashi.kosodate.ui
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.graphics.drawable.AdaptiveIconDrawable
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,15 +18,21 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -36,6 +44,8 @@ import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import jp.maebashi.kosodate.R
 import jp.maebashi.kosodate.ui.theme.KosodateTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -45,16 +55,18 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.io.File
 
 /**
- * Android Adaptive Icon（通常・丸型・Android 13+ Monochrome テーマアイコン）の
+ * Android Adaptive Icon（通常・丸型・Android 13+ Monochrome テーマアイコン）および
+ * iOS AppIcon 実 PNG（通常・ダーク擬似・色合い擬似・クリア擬似）の
  * リソース整合性検証および PR レビュー用スクリーンショット撮影テスト。
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(
     sdk = [34],
-    qualifiers = "ja-rJP-w412dp-h640dp-420dpi",
+    qualifiers = "ja-rJP-w412dp-h660dp-420dpi",
 )
 class AppIconScreenshotTest {
 
@@ -66,6 +78,24 @@ class AppIconScreenshotTest {
             changeThreshold = 0.0f,
         ),
     )
+
+    private fun resolveIosAppIconDir(): File {
+        val candidates = listOf(
+            File("../iosApp/iosApp/Assets.xcassets/AppIcon.appiconset"),
+            File("iosApp/iosApp/Assets.xcassets/AppIcon.appiconset"),
+            File("mobile-app/iosApp/iosApp/Assets.xcassets/AppIcon.appiconset"),
+        )
+        return candidates.firstOrNull { it.isDirectory }
+            ?: error("iOS AppIcon.appiconset directory not found from user.dir=${System.getProperty("user.dir")}")
+    }
+
+    private fun loadIosIconBitmap(fileName: String): ImageBitmap {
+        val file = File(resolveIosAppIconDir(), fileName)
+        assertTrue("Missing iOS icon asset: ${file.path}", file.isFile)
+        val bitmap = BitmapFactory.decodeFile(file.absolutePath)
+            ?: error("Failed to decode iOS icon PNG: ${file.path}")
+        return bitmap.asImageBitmap()
+    }
 
     @Test
     fun adaptiveIconResources_includeBackgroundForegroundAndMonochrome() {
@@ -83,7 +113,27 @@ class AppIconScreenshotTest {
     }
 
     @Test
+    fun iosAppIconAssets_matchRequiredDimensionsAndAlphaPolicy() {
+        val dir = resolveIosAppIconDir()
+        listOf("AppIcon.png", "AppIcon-Dark.png", "AppIcon-Tinted.png").forEach { name ->
+            val file = File(dir, name)
+            assertTrue("Missing iOS icon asset: ${file.path}", file.isFile)
+            val bitmap = BitmapFactory.decodeFile(file.absolutePath)
+            assertNotNull("Failed to decode $name", bitmap)
+            assertEquals("$name width must be 1024px", 1024, bitmap!!.width)
+            assertEquals("$name height must be 1024px", 1024, bitmap.height)
+            if (name == "AppIcon.png") {
+                assertFalse("Default AppIcon.png must be opaque (no alpha) for App Store", bitmap.hasAlpha())
+            }
+        }
+    }
+
+    @Test
     fun appIcon_variantsPreview() {
+        val iosLight = loadIosIconBitmap("AppIcon.png")
+        val iosDark = loadIosIconBitmap("AppIcon-Dark.png")
+        val iosTinted = loadIosIconBitmap("AppIcon-Tinted.png")
+
         composeTestRule.setContent {
             KosodateTheme {
                 Surface(
@@ -93,12 +143,12 @@ class AppIconScreenshotTest {
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(24.dp),
-                        verticalArrangement = Arrangement.spacedBy(20.dp),
+                            .padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
                     ) {
                         Text(
-                            text = "アプリアイコン確認（Android Adaptive / Monochrome）",
-                            fontSize = 15.sp,
+                            text = "Android アプリアイコン（実XMLリソース）",
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF2C3E50),
                         )
@@ -109,14 +159,14 @@ class AppIconScreenshotTest {
                             horizontalArrangement = Arrangement.SpaceEvenly,
                         ) {
                             IconPreviewTile(label = "丸型 (Pixel等)") {
-                                AdaptiveColorIcon(size = 88.dp, shape = CircleShape)
+                                AdaptiveColorIcon(size = 80.dp, shape = CircleShape)
                             }
-                            IconPreviewTile(label = "角丸四角 (iOS相当)") {
-                                AdaptiveColorIcon(size = 88.dp, shape = RoundedCornerShape(20.dp))
+                            IconPreviewTile(label = "角丸四角") {
+                                AdaptiveColorIcon(size = 80.dp, shape = RoundedCornerShape(18.dp))
                             }
-                            IconPreviewTile(label = "実寸目安 (48dp)") {
+                            IconPreviewTile(label = "実寸 (48dp)") {
                                 Box(
-                                    modifier = Modifier.size(88.dp),
+                                    modifier = Modifier.size(80.dp),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     AdaptiveColorIcon(size = 48.dp, shape = CircleShape)
@@ -131,50 +181,105 @@ class AppIconScreenshotTest {
                         ) {
                             IconPreviewTile(label = "テーマ(緑)") {
                                 MonochromeThemedIcon(
-                                    size = 80.dp,
+                                    size = 68.dp,
                                     bgColor = Color(0xFFD8F3E5),
                                     inkColor = Color(0xFF1B5E3F),
                                 )
                             }
                             IconPreviewTile(label = "テーマ(青)") {
                                 MonochromeThemedIcon(
-                                    size = 80.dp,
+                                    size = 68.dp,
                                     bgColor = Color(0xFFD6E4FF),
                                     inkColor = Color(0xFF1C4B8F),
                                 )
                             }
                             IconPreviewTile(label = "テーマ(暖色)") {
                                 MonochromeThemedIcon(
-                                    size = 80.dp,
+                                    size = 68.dp,
                                     bgColor = Color(0xFFFDE8D3),
                                     inkColor = Color(0xFF8C4308),
                                 )
                             }
-                        }
-
-                        // Row 3: Dark themed icon + small size check
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceEvenly,
-                        ) {
                             IconPreviewTile(label = "テーマ(ダーク)") {
                                 MonochromeThemedIcon(
-                                    size = 80.dp,
+                                    size = 68.dp,
                                     bgColor = Color(0xFF24302A),
                                     inkColor = Color(0xFFA7E3C1),
                                 )
                             }
-                            IconPreviewTile(label = "テーマ実寸 (48dp)") {
-                                Box(
-                                    modifier = Modifier.size(80.dp),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    MonochromeThemedIcon(
-                                        size = 48.dp,
-                                        bgColor = Color(0xFFD8F3E5),
-                                        inkColor = Color(0xFF1B5E3F),
+                        }
+
+                        HorizontalDivider(color = Color(0xFFE2E8E4))
+
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = "iOS アプリアイコン（実PNG＋擬似背景プレビュー）",
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF2C3E50),
+                            )
+                            Text(
+                                text = "※ダーク・色合い・クリアの背景/質感は実機OS描画の擬似プレビューです",
+                                fontSize = 10.sp,
+                                color = Color(0xFF606F7B),
+                            )
+                        }
+
+                        // Row 3: iOS actual PNGs with Light / Dark (pseudo) / Tinted (pseudo) / Clear (pseudo)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceEvenly,
+                        ) {
+                            IconPreviewTile(label = "通常 (実PNG)") {
+                                Box(Modifier.size(80.dp), contentAlignment = Alignment.Center) {
+                                    IosLightIconPreview(bitmap = iosLight, size = 72.dp)
+                                }
+                            }
+                            IconPreviewTile(label = "ダーク (擬似)") {
+                                Box(Modifier.size(80.dp), contentAlignment = Alignment.Center) {
+                                    IosDarkPseudoPreview(bitmap = iosDark, size = 72.dp)
+                                }
+                            }
+                            IconPreviewTile(label = "色合い (擬似)") {
+                                Box(Modifier.size(80.dp), contentAlignment = Alignment.Center) {
+                                    IosTintedPseudoPreview(
+                                        bitmap = iosTinted,
+                                        size = 72.dp,
+                                        tintColor = Color(0xFF8AE2B5),
                                     )
                                 }
+                            }
+                            IconPreviewTile(label = "クリア (擬似)") {
+                                IosClearPseudoPreview(bitmap = iosTinted, size = 72.dp)
+                            }
+                        }
+
+                        // Row 4: iOS home-screen actual size check (48dp)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceEvenly,
+                        ) {
+                            IconPreviewTile(label = "通常 48dp") {
+                                Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+                                    IosLightIconPreview(bitmap = iosLight, size = 48.dp)
+                                }
+                            }
+                            IconPreviewTile(label = "ダーク 48dp") {
+                                Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+                                    IosDarkPseudoPreview(bitmap = iosDark, size = 48.dp)
+                                }
+                            }
+                            IconPreviewTile(label = "色合い 48dp") {
+                                Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) {
+                                    IosTintedPseudoPreview(
+                                        bitmap = iosTinted,
+                                        size = 48.dp,
+                                        tintColor = Color(0xFF8AE2B5),
+                                    )
+                                }
+                            }
+                            IconPreviewTile(label = "クリア 48dp") {
+                                IosClearPseudoPreview(bitmap = iosTinted, size = 48.dp)
                             }
                         }
                     }
@@ -196,12 +301,12 @@ private fun IconPreviewTile(
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         content()
         Text(
             text = label,
-            fontSize = 11.sp,
+            fontSize = 10.sp,
             color = Color(0xFF606F7B),
         )
     }
@@ -253,5 +358,121 @@ private fun MonochromeThemedIcon(
             colorFilter = ColorFilter.tint(inkColor),
             modifier = Modifier.requiredSize(layerSize),
         )
+    }
+}
+
+@Composable
+private fun IosLightIconPreview(
+    bitmap: ImageBitmap,
+    size: Dp,
+) {
+    val shape = remember(size) { RoundedCornerShape(size * 0.225f) }
+    Image(
+        bitmap = bitmap,
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
+        modifier = Modifier
+            .size(size)
+            .clip(shape),
+    )
+}
+
+@Composable
+private fun IosDarkPseudoPreview(
+    bitmap: ImageBitmap,
+    size: Dp,
+) {
+    val shape = remember(size) { RoundedCornerShape(size * 0.225f) }
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(shape)
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(Color(0xFF323236), Color(0xFF17171A)),
+                ),
+            )
+            .border(1.dp, Color.White.copy(alpha = 0.12f), shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            bitmap = bitmap,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@Composable
+private fun IosTintedPseudoPreview(
+    bitmap: ImageBitmap,
+    size: Dp,
+    tintColor: Color,
+) {
+    val shape = remember(size) { RoundedCornerShape(size * 0.225f) }
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(shape)
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(Color(0xFF28352E), Color(0xFF151C18)),
+                ),
+            )
+            .border(1.dp, tintColor.copy(alpha = 0.22f), shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            bitmap = bitmap,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            colorFilter = ColorFilter.tint(tintColor),
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+@Composable
+private fun IosClearPseudoPreview(
+    bitmap: ImageBitmap,
+    size: Dp,
+) {
+    val shape = remember(size) { RoundedCornerShape(size * 0.225f) }
+    // Simulate a translucent glass icon over a colorful wallpaper backdrop
+    Box(
+        modifier = Modifier
+            .size(size + 8.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(
+                Brush.linearGradient(
+                    colors = listOf(Color(0xFF3E8E6E), Color(0xFF4B7BB6), Color(0xFFD98B48)),
+                ),
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(size)
+                .clip(shape)
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            Color.White.copy(alpha = 0.34f),
+                            Color.White.copy(alpha = 0.14f),
+                        ),
+                    ),
+                )
+                .border(1.dp, Color.White.copy(alpha = 0.55f), shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                bitmap = bitmap,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                colorFilter = ColorFilter.tint(Color.White.copy(alpha = 0.92f)),
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
     }
 }
