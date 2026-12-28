@@ -89,7 +89,7 @@ roborazzi {
 }
 
 android {
-    namespace = "jp.maebashi.kosodate"
+    namespace = "com.tamurakei.maebashifamilycalendar"
     compileSdk = 35
 
     val keystorePropertiesFile = rootProject.file("keystore.properties")
