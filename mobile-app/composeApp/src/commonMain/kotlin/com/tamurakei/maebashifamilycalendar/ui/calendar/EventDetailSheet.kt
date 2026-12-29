@@ -580,31 +580,40 @@ internal data class EventExternalLink(
     val label: String,
 )
 
+private enum class ExternalLinkCategory(
+    val baseLabel: String,
+    val priority: Int,
+) {
+    MAEBASHI_CITY(baseLabel = "前橋市公式ページ", priority = 0),
+    KOSODATE_HIROBA(baseLabel = "前橋市子育てひろばページ", priority = 1),
+    IGOO(baseLabel = "igooイベントページ", priority = 2),
+    OTHER(baseLabel = "関連情報ページ", priority = 3),
+    INSTAGRAM_ACCOUNT(baseLabel = "Instagramアカウント", priority = 4),
+    INSTAGRAM_POST(baseLabel = "Instagram投稿ページ", priority = 5),
+    FACEBOOK(baseLabel = "Facebookページ", priority = 6),
+    SHAKYO(baseLabel = "前橋市社会福祉協議会ページ", priority = 7),
+}
+
 /**
- * 出典URLと関連URLを重複除外してフラットな外部リンク一覧へ整形する。
- * 社協の一覧ページ（mae-shakyo.or.jp）が出典で、主催者SNS・公式サイト等の関連URLがある場合は、
- * 最新情報を得やすい主催者側リンクを先に並べる。
+ * 出典URLと関連URLを重複除外し、リンク種別の固定優先順でフラットな外部リンク一覧へ整形する。
+ * 同じ種別のリンクは元の順序を保ったまま連続して並び、2件以上ある場合は連番を付与する。
  */
 internal fun buildEventExternalLinks(
     primarySourceUrl: String,
     subSourceUrls: List<String>,
 ): List<EventExternalLink> {
-    val cleanPrimary = primarySourceUrl.trim()
-    val cleanSubs = subSourceUrls.map { it.trim() }.filter { it.isNotEmpty() }
-    val isShakyoPrimary = "mae-shakyo" in cleanPrimary.lowercase() || "maebashi-shakyo" in cleanPrimary.lowercase()
+    val categorizedUrls = (listOf(primarySourceUrl) + subSourceUrls)
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+        .distinct()
+        .map { url -> url to detectLinkCategory(url) }
+        .sortedBy { (_, category) -> category.priority }
 
-    val rawUrls = if (isShakyoPrimary && cleanSubs.isNotEmpty()) {
-        cleanSubs + listOfNotNull(cleanPrimary.takeIf { it.isNotEmpty() })
-    } else {
-        listOfNotNull(cleanPrimary.takeIf { it.isNotEmpty() }) + cleanSubs
-    }.distinct()
-
-    val baseLabels = rawUrls.map { detectLinkBaseLabel(it) }
-    val labelCounts = baseLabels.groupingBy { it }.eachCount()
+    val labelCounts = categorizedUrls.groupingBy { (_, category) -> category.baseLabel }.eachCount()
     val seenPerLabel = mutableMapOf<String, Int>()
 
-    return rawUrls.mapIndexed { index, url ->
-        val baseLabel = baseLabels[index]
+    return categorizedUrls.map { (url, category) ->
+        val baseLabel = category.baseLabel
         val occurrence = (seenPerLabel[baseLabel] ?: 0) + 1
         seenPerLabel[baseLabel] = occurrence
         val label = if ((labelCounts[baseLabel] ?: 0) > 1) {
@@ -616,17 +625,19 @@ internal fun buildEventExternalLinks(
     }
 }
 
-internal fun detectLinkBaseLabel(url: String): String {
+internal fun detectLinkBaseLabel(url: String): String = detectLinkCategory(url).baseLabel
+
+private fun detectLinkCategory(url: String): ExternalLinkCategory {
     val lower = url.lowercase()
     return when {
-        "instagram.com/p/" in lower || "instagram.com/reel/" in lower -> "Instagram投稿ページ"
-        "instagram.com" in lower -> "Instagramアカウント"
-        "facebook.com" in lower -> "Facebookページ"
-        "kosodate-hiroba" in lower -> "前橋市子育てひろばページ"
-        "gunma-igoo" in lower || "igoo" in lower -> "igooイベントページ"
-        "mae-shakyo" in lower || "maebashi-shakyo" in lower -> "前橋市社会福祉協議会ページ"
-        "city.maebashi" in lower -> "前橋市公式ページ"
-        else -> "関連情報ページ"
+        "instagram.com/p/" in lower || "instagram.com/reel/" in lower -> ExternalLinkCategory.INSTAGRAM_POST
+        "instagram.com" in lower -> ExternalLinkCategory.INSTAGRAM_ACCOUNT
+        "facebook.com" in lower -> ExternalLinkCategory.FACEBOOK
+        "kosodate-hiroba" in lower -> ExternalLinkCategory.KOSODATE_HIROBA
+        "gunma-igoo" in lower || "igoo" in lower -> ExternalLinkCategory.IGOO
+        "mae-shakyo" in lower || "maebashi-shakyo" in lower -> ExternalLinkCategory.SHAKYO
+        "city.maebashi" in lower -> ExternalLinkCategory.MAEBASHI_CITY
+        else -> ExternalLinkCategory.OTHER
     }
 }
 
