@@ -1,6 +1,5 @@
 package com.tamurakei.maebashifamilycalendar.ui.calendar
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,9 +17,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,12 +31,22 @@ import androidx.compose.ui.unit.sp
 import com.tamurakei.maebashifamilycalendar.domain.model.CalendarEventItem
 import com.tamurakei.maebashifamilycalendar.domain.model.ParticipationStatus
 import com.tamurakei.maebashifamilycalendar.ui.theme.KosodateColors
-import com.tamurakei.maebashifamilycalendar.ui.viewmodel.KosodateViewModel
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
+
+private val DAY_OF_WEEK_HEADERS = listOf("日", "月", "火", "水", "木", "金", "土")
+private val CALENDAR_CARD_SHAPE = RoundedCornerShape(14.dp)
+private val DAY_CELL_SHAPE = RoundedCornerShape(8.dp)
+private val COUNT_BADGE_SHAPE = RoundedCornerShape(6.dp)
+
+private data class MonthGridMetadata(
+    val daysInMonth: Int,
+    val leadingEmptyCount: Int,
+    val dates: List<LocalDate>,
+)
 
 @Composable
 internal fun MonthCalendarGrid(
@@ -48,11 +57,17 @@ internal fun MonthCalendarGrid(
     eventsByDate: Map<LocalDate, List<CalendarEventItem>>,
     onSelectDate: (LocalDate) -> Unit,
 ) {
-    val firstDayOfMonth = LocalDate(year, month, 1)
-    val nextMonthFirst = firstDayOfMonth.plus(DatePeriod(months = 1))
-    val daysInMonth = nextMonthFirst.minus(DatePeriod(days = 1)).dayOfMonth
-    val leadingEmptyCount = firstDayOfMonth.dayOfWeek.isoDayNumber % 7
-    val dayOfWeekHeaders = listOf("日", "月", "火", "水", "木", "金", "土")
+    val monthMeta = remember(year, month) {
+        val firstDayOfMonth = LocalDate(year, month, 1)
+        val nextMonthFirst = firstDayOfMonth.plus(DatePeriod(months = 1))
+        val daysInMonth = nextMonthFirst.minus(DatePeriod(days = 1)).dayOfMonth
+        val leadingEmptyCount = firstDayOfMonth.dayOfWeek.isoDayNumber % 7
+        MonthGridMetadata(
+            daysInMonth = daysInMonth,
+            leadingEmptyCount = leadingEmptyCount,
+            dates = List(daysInMonth) { index -> LocalDate(year, month, index + 1) },
+        )
+    }
 
     Card(
         modifier = Modifier
@@ -60,7 +75,7 @@ internal fun MonthCalendarGrid(
             .padding(horizontal = 12.dp, vertical = 10.dp),
         colors = CardDefaults.cardColors(containerColor = KosodateColors.Surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = CALENDAR_CARD_SHAPE,
     ) {
         Column(
             modifier = Modifier
@@ -69,7 +84,7 @@ internal fun MonthCalendarGrid(
         ) {
             // 曜日ヘッダー行
             Row(modifier = Modifier.fillMaxWidth()) {
-                dayOfWeekHeaders.forEachIndexed { index, label ->
+                DAY_OF_WEEK_HEADERS.forEachIndexed { index, label ->
                     val headerColor = when (index) {
                         0 -> KosodateColors.SundayRed
                         6 -> KosodateColors.SaturdayBlue
@@ -96,16 +111,18 @@ internal fun MonthCalendarGrid(
                 ) {
                     for (dayOfWeekIndex in 0 until 7) {
                         val cellIndex = week * 7 + dayOfWeekIndex
-                        val dayNumber = cellIndex - leadingEmptyCount + 1
-                        if (dayNumber in 1..daysInMonth) {
-                            val cellDate = LocalDate(year, month, dayNumber)
+                        val dayIndex = cellIndex - monthMeta.leadingEmptyCount
+                        if (dayIndex in 0 until monthMeta.daysInMonth) {
+                            val cellDate = monthMeta.dates[dayIndex]
                             val dayEvents = eventsByDate[cellDate].orEmpty()
                             CalendarDayCell(
                                 date = cellDate,
                                 dayOfWeekIndex = dayOfWeekIndex,
                                 isToday = cellDate == today,
                                 isSelected = cellDate == selectedDate,
-                                dayEvents = dayEvents,
+                                eventCount = dayEvents.size,
+                                hasGoing = dayEvents.any { it.status == ParticipationStatus.GOING },
+                                hasInterested = dayEvents.any { it.status == ParticipationStatus.INTERESTED },
                                 onClick = { onSelectDate(cellDate) },
                                 modifier = Modifier.weight(1f),
                             )
@@ -137,6 +154,7 @@ internal fun MonthCalendarGrid(
         }
     }
 }
+
 @Composable
 private fun StatusLegendDot(
     color: Color,
@@ -165,14 +183,12 @@ private fun CalendarDayCell(
     dayOfWeekIndex: Int,
     isToday: Boolean,
     isSelected: Boolean,
-    dayEvents: List<CalendarEventItem>,
+    eventCount: Int,
+    hasGoing: Boolean,
+    hasInterested: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val hasGoing = dayEvents.any { it.status == ParticipationStatus.GOING }
-    val hasInterested = dayEvents.any { it.status == ParticipationStatus.INTERESTED }
-    val eventCount = dayEvents.size
-
     val backgroundColor = when {
         isSelected -> KosodateColors.PrimaryContainer
         isToday -> KosodateColors.SecondaryContainer.copy(alpha = 0.55f)
@@ -192,17 +208,23 @@ private fun CalendarDayCell(
         else -> KosodateColors.TextPrimary
     }
 
+    val borderModifier = if (isSelected || isToday) {
+        Modifier.border(
+            width = 1.5.dp,
+            color = borderColor,
+            shape = DAY_CELL_SHAPE,
+        )
+    } else {
+        Modifier
+    }
+
     Column(
         modifier = modifier
             .height(58.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(DAY_CELL_SHAPE)
             .background(backgroundColor)
-            .border(
-                width = if (isSelected || isToday) 1.5.dp else 0.dp,
-                color = borderColor,
-                shape = RoundedCornerShape(8.dp),
-            )
-            .clickable { onClick() }
+            .then(borderModifier)
+            .clickable(onClick = onClick)
             .padding(vertical = 4.dp, horizontal = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween,
@@ -239,9 +261,11 @@ private fun CalendarDayCell(
                 }
             }
 
-            Surface(
-                color = if (isSelected) KosodateColors.Primary else KosodateColors.SurfaceVariant,
-                shape = RoundedCornerShape(6.dp),
+            Box(
+                modifier = Modifier
+                    .clip(COUNT_BADGE_SHAPE)
+                    .background(if (isSelected) KosodateColors.Primary else KosodateColors.SurfaceVariant)
+                    .padding(horizontal = 4.dp, vertical = 2.dp),
             ) {
                 Text(
                     text = "${eventCount}件",
@@ -249,7 +273,6 @@ private fun CalendarDayCell(
                     lineHeight = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = if (isSelected) KosodateColors.OnPrimary else KosodateColors.TextSecondary,
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
         } else {
