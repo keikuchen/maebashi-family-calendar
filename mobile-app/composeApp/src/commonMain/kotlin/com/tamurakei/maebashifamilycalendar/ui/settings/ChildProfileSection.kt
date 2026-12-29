@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tamurakei.maebashifamilycalendar.domain.model.ChildProfile
 import com.tamurakei.maebashifamilycalendar.platform.PlatformBirthDatePickerDialog
-import com.tamurakei.maebashifamilycalendar.platform.PlatformLightSystemBarsForModal
+import com.tamurakei.maebashifamilycalendar.platform.PlatformSystemBarsForModal
 import com.tamurakei.maebashifamilycalendar.ui.theme.KosodateColors
 import com.tamurakei.maebashifamilycalendar.ui.viewmodel.KosodateUiState
 import com.tamurakei.maebashifamilycalendar.ui.viewmodel.KosodateViewModel
@@ -230,7 +230,7 @@ internal fun ChildProfileSectionCard(
                     AlertDialog(
                         onDismissRequest = { pendingDeleteChild = null },
                         title = {
-                            PlatformLightSystemBarsForModal()
+                            PlatformSystemBarsForModal()
                             Text(
                                 text = "子ども情報の削除",
                                 fontWeight = FontWeight.Bold,

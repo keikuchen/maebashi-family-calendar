@@ -190,7 +190,7 @@ fun CalendarScreen(
 
         uiState.loadErrorMessage?.let { errorMsg ->
             Surface(
-                color = Color(0xFFFDECEC),
+                color = KosodateColors.ErrorBannerBg,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -235,8 +235,8 @@ fun CalendarScreen(
         }
 
         uiState.staleCacheWarningMessage?.let { warningMsg ->
-            val warningBg = Color(0xFFFFF8E1)
-            val warningFg = Color(0xFF7D5A00)
+            val warningBg = KosodateColors.WarningBannerBg
+            val warningFg = KosodateColors.WarningBannerFg
             Surface(
                 color = warningBg,
                 modifier = Modifier.fillMaxWidth(),
@@ -432,9 +432,9 @@ private fun TagFilterBar(
                     )
                 },
                 colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = style.accentColor,
-                    selectedLabelColor = Color.White,
-                    selectedLeadingIconColor = Color.White,
+                    selectedContainerColor = style.selectedContainerColor,
+                    selectedLabelColor = style.selectedContentColor,
+                    selectedLeadingIconColor = style.selectedContentColor,
                     containerColor = style.containerColor.copy(alpha = 0.65f),
                     labelColor = style.accentColor,
                     iconColor = style.accentColor,

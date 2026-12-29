@@ -86,9 +86,23 @@ data class ChildProfile(
 }
 
 /**
+ * アプリの表示テーマ設定
+ * - [SYSTEM]: 端末のライト／ダーク設定に追従（デフォルト）
+ * - [LIGHT]: 常にライトテーマ
+ * - [DARK]: 常にダークテーマ
+ */
+@Serializable
+enum class ThemeMode(val label: String) {
+    SYSTEM("端末設定"),
+    LIGHT("ライト"),
+    DARK("ダーク"),
+}
+
+/**
  * ユーザーのアプリ設定
  * - [includeAmbiguousAge]: 対象年齢が不明確なイベントを取得・表示するか
  * - [pushEnabled]: 明日のイベント（「行く・興味あり」のみ）のプッシュ通知を送るか
+ * - [themeMode]: 表示テーマ（端末設定 / ライト / ダーク）
  */
 @Serializable
 data class UserSettings(
@@ -96,6 +110,7 @@ data class UserSettings(
     val pushEnabled: Boolean = true,
     val notifyHour: Int = 19,
     val notifyMinute: Int = 0,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
 )
 
 /**
