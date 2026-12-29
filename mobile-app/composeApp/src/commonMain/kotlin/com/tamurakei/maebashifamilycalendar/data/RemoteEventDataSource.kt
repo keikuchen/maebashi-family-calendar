@@ -57,9 +57,9 @@ class KtorEventRemoteDataSource(
 
     companion object {
         const val PRODUCTION_EVENTS_FEED_URL =
-            "https://raw.githubusercontent.com/keikuchen/maebashi-kodomo-event-calendar/data/events.json"
+            "https://raw.githubusercontent.com/keikuchen/maebashi-family-calendar/data/events.json"
         const val DEV_EVENTS_FEED_URL =
-            "https://raw.githubusercontent.com/keikuchen/maebashi-kodomo-event-calendar/data-dev/events.json"
+            "https://raw.githubusercontent.com/keikuchen/maebashi-family-calendar/data-dev/events.json"
         const val DEFAULT_EVENTS_FEED_URL = PRODUCTION_EVENTS_FEED_URL
     }
 }

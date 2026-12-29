@@ -18,7 +18,7 @@ import urllib.request
 from ..facilities import Facility
 from ..models import RawEventRecord
 
-USER_AGENT = "MaebashiKosodateCalendarBot/1.0 (+https://github.com/keikuchen/maebashi-kodomo-event-calendar)"
+USER_AGENT = "MaebashiFamilyCalendarBot/1.0 (+https://github.com/keikuchen/maebashi-family-calendar)"
 
 # 休館日など「イベントではないお知らせ」を除外するキーワード
 NON_EVENT_TITLES: tuple[str, ...] = (
