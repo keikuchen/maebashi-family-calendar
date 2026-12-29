@@ -143,6 +143,50 @@ class EventActionsSpecTest {
         assertEquals("Instagramアカウント", salonLinks[0].label)
         assertEquals("前橋市社会福祉協議会ページ", salonLinks[1].label)
 
+        // 同種別リンク（igoo 2件）の間に Instagram が挟まっていても、種別優先順で連番がまとまって並ぶ
+        val groupedIgooLinks = buildEventExternalLinks(
+            primarySourceUrl = "https://www.igoo.info/events/event/1001/",
+            subSourceUrls = listOf(
+                "https://www.instagram.com/organizer_account/",
+                "https://www.igoo.info/events/event/1002/",
+            ),
+        )
+        assertEquals(
+            listOf(
+                "igooイベントページ（1）" to "https://www.igoo.info/events/event/1001/",
+                "igooイベントページ（2）" to "https://www.igoo.info/events/event/1002/",
+                "Instagramアカウント" to "https://www.instagram.com/organizer_account/",
+            ),
+            groupedIgooLinks.map { it.label to it.url },
+        )
+
+        // 全種別が混在していても固定優先順（公的→ポータル/その他→SNS→社協）で並ぶ
+        val allCategoryLinks = buildEventExternalLinks(
+            primarySourceUrl = "https://www.mae-shakyo.or.jp/kodomo/folder108/kosodate_salon.html",
+            subSourceUrls = listOf(
+                "https://www.facebook.com/example/",
+                "https://www.instagram.com/p/abc123/",
+                "https://www.instagram.com/example_account/",
+                "https://example.org/organizer/",
+                "https://www.igoo.info/events/event/2001/",
+                "https://kosodate-hiroba.jp/events/sample-2/",
+                "https://www.city.maebashi.gunma.jp/kosodate/sample.html",
+            ),
+        )
+        assertEquals(
+            listOf(
+                "前橋市公式ページ",
+                "前橋市子育てひろばページ",
+                "igooイベントページ",
+                "関連情報ページ",
+                "Instagramアカウント",
+                "Instagram投稿ページ",
+                "Facebookページ",
+                "前橋市社会福祉協議会ページ",
+            ),
+            allCategoryLinks.map { it.label },
+        )
+
         // ウェブ検索クエリは「前橋」・会場名を重複なく補完し、UTF-8 パーセントエンコードされた Google 検索 URL を返す
         val salonEvent = ChildEvent(
             id = "evt_salon",
