@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MaebashiFamilyCalendar.OssLicenses" parent="Theme.AppCompat.Light">
+    <style name="Theme.MaebashiFamilyCalendar.OssLicenses" parent="Theme.AppCompat.DayNight">
         <item name="colorPrimary">#FFFFFF</item>
         <item name="colorPrimaryDark">#FFFFFF</item>
-        <item name="colorAccent">#1E7E5C</item>
-        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="colorAccent">#2E7D5B</item>
+        <item name="android:windowBackground">#FAF9F6</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>

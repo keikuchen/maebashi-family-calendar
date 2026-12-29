@@ -15,6 +15,7 @@ import com.tamurakei.maebashifamilycalendar.domain.model.EventDataSourceMode
 import com.tamurakei.maebashifamilycalendar.domain.model.EventSyncState
 import com.tamurakei.maebashifamilycalendar.domain.model.EventTag
 import com.tamurakei.maebashifamilycalendar.domain.model.ParticipationStatus
+import com.tamurakei.maebashifamilycalendar.domain.model.ThemeMode
 import com.tamurakei.maebashifamilycalendar.domain.model.UserSettings
 import com.tamurakei.maebashifamilycalendar.ui.calendar.CalendarScreen
 import com.tamurakei.maebashifamilycalendar.ui.calendar.EventDetailSheet
@@ -145,18 +146,21 @@ class KosodateUiScreenshotTest {
         syncState: EventSyncState = EventSyncState.Loaded(generatedAt = "2026-12-14T08:00:00+09:00"),
         isDebugMenuAvailable: Boolean = true,
         dataSourceMode: EventDataSourceMode = EventDataSourceMode.PRODUCTION,
-    ) = KosodateUiState(
-        today = fixedToday,
-        currentYear = 2026,
-        currentMonth = 12,
-        selectedDate = fixedToday,
-        children = children,
-        settings = UserSettings(
+        selectedTag: EventTag? = null,
+        settings: UserSettings = UserSettings(
             includeAmbiguousAge = true,
             pushEnabled = true,
             notifyHour = 19,
             notifyMinute = 0,
         ),
+    ) = KosodateUiState(
+        today = fixedToday,
+        currentYear = 2026,
+        currentMonth = 12,
+        selectedDate = fixedToday,
+        selectedTag = selectedTag,
+        children = children,
+        settings = settings,
         monthlyEvents = monthlyEvents,
         syncState = syncState,
         isDebugMenuAvailable = isDebugMenuAvailable,
@@ -470,6 +474,79 @@ class KosodateUiScreenshotTest {
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage(
             filePath = "build/outputs/roborazzi/settings_edit_child_form.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun calendarScreen_darkMode() {
+        val state = baseUiState(
+            selectedTag = EventTag.MOVE,
+            settings = UserSettings(themeMode = ThemeMode.DARK),
+        )
+        composeTestRule.setContent {
+            KosodateTheme(themeMode = ThemeMode.DARK) {
+                CalendarScreen(
+                    uiState = state,
+                    onMonthChanged = { _, _ -> },
+                    onSelectDate = {},
+                    onSelectTag = {},
+                    onEventClick = {},
+                    onRefreshEvents = {},
+                    onOpenSettings = {},
+                )
+            }
+        }
+        composeTestRule.onRoot().captureRoboImage(
+            filePath = "build/outputs/roborazzi/calendar_dark_mode.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun eventDetailSheet_darkMode() {
+        val item = sampleEvents.first()
+        composeTestRule.setContent {
+            KosodateTheme(themeMode = ThemeMode.DARK) {
+                EventDetailSheet(
+                    item = item,
+                    onDismiss = {},
+                    onToggleStatus = { _, _ -> },
+                    onOpenUrl = {},
+                    onOpenMap = {},
+                )
+            }
+        }
+        composeTestRule.onNode(isDialog()).captureRoboImage(
+            filePath = "build/outputs/roborazzi/event_detail_sheet_dark_mode.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun settingsScreen_darkMode() {
+        val state = baseUiState(
+            settings = UserSettings(themeMode = ThemeMode.DARK),
+        )
+        composeTestRule.setContent {
+            KosodateTheme(themeMode = ThemeMode.DARK) {
+                ChildAndSettingsScreen(
+                    uiState = state,
+                    onBackToCalendar = {},
+                    onSaveChild = { _, _, _, _ -> },
+                    onDeleteChild = {},
+                    onClearValidationMessage = {},
+                    onToggleIncludeAmbiguousAge = {},
+                    onTogglePushEnabled = {},
+                    onUpdateNotificationTime = { _, _ -> },
+                    onSelectThemeMode = {},
+                    onSelectDataSourceMode = {},
+                    onForceRefreshEvents = {},
+                )
+            }
+        }
+        composeTestRule.onRoot().captureRoboImage(
+            filePath = "build/outputs/roborazzi/settings_dark_mode.png",
             roborazziOptions = screenshotOptions,
         )
     }

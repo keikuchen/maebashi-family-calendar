@@ -57,23 +57,25 @@ private object OssLicensesEdgeToEdgeInstaller {
 
     private fun configureEdgeToEdge(activity: Activity) {
         val window = activity.window
-        if (activity is ComponentActivity) {
-            activity.enableEdgeToEdge(
-                statusBarStyle = SystemBarStyle.light(
-                    scrim = Color.TRANSPARENT,
-                    darkScrim = Color.TRANSPARENT,
-                ),
-                navigationBarStyle = SystemBarStyle.light(
-                    scrim = Color.TRANSPARENT,
-                    darkScrim = Color.TRANSPARENT,
-                ),
+        val isDark = AndroidAppThemeBridge.isDarkTheme
+        val barStyle = if (isDark) {
+            SystemBarStyle.dark(Color.TRANSPARENT)
+        } else {
+            SystemBarStyle.light(
+                scrim = Color.TRANSPARENT,
+                darkScrim = Color.TRANSPARENT,
             )
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            window.isNavigationBarContrastEnforced = false
+        if (activity is ComponentActivity) {
+            activity.enableEdgeToEdge(
+                statusBarStyle = barStyle,
+                navigationBarStyle = barStyle,
+            )
         }
+        applySystemBarsForTheme(window, window.decorView, isDark = isDark)
 
         window.decorView.post {
+            applySystemBarsForTheme(window, window.decorView, isDark = isDark)
             (activity as? AppCompatActivity)?.supportActionBar?.elevation = 0f
 
             val contentRoot = activity.findViewById<ViewGroup>(android.R.id.content) ?: return@post
@@ -173,6 +175,7 @@ actual fun rememberOpenOssLicensesAction(): () -> Unit {
     val context = LocalContext.current
     return remember(context) {
         {
+            AndroidAppThemeBridge.applyAppCompatNightMode(AndroidAppThemeBridge.themeMode)
             (context.applicationContext as? Application)?.let { app ->
                 OssLicensesEdgeToEdgeInstaller.ensureRegistered(app)
             }

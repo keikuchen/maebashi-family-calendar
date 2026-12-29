@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.tamurakei.maebashifamilycalendar.domain.model.EventDataSourceMode
+import com.tamurakei.maebashifamilycalendar.domain.model.ThemeMode
 import com.tamurakei.maebashifamilycalendar.ui.theme.KosodateColors
 import com.tamurakei.maebashifamilycalendar.ui.viewmodel.KosodateUiState
 
@@ -50,6 +51,7 @@ fun ChildAndSettingsScreen(
     onToggleIncludeAmbiguousAge: (Boolean) -> Unit,
     onTogglePushEnabled: (Boolean) -> Unit,
     onUpdateNotificationTime: (hour: Int, minute: Int) -> Unit,
+    onSelectThemeMode: (ThemeMode) -> Unit = {},
     onSelectDataSourceMode: (EventDataSourceMode) -> Unit = {},
     onForceRefreshEvents: () -> Unit = {},
     modifier: Modifier = Modifier,
@@ -123,7 +125,13 @@ fun ChildAndSettingsScreen(
                 onUpdateNotificationTime = onUpdateNotificationTime,
             )
 
-            // 4. アプリ情報・オープンソースライセンスセクション
+            // 4. 表示テーマ設定セクション（端末設定 / ライト / ダーク）
+            ThemeModeSectionCard(
+                selectedMode = uiState.settings.themeMode,
+                onSelectThemeMode = onSelectThemeMode,
+            )
+
+            // 5. アプリ情報・オープンソースライセンスセクション
             OssLicensesSectionCard()
 
             // 5. Debug ビルド限定：開発者メニュー（Release ビルドでは isDebugMenuAvailable が常に false）

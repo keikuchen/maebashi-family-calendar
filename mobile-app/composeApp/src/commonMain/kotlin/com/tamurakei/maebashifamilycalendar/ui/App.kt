@@ -15,11 +15,13 @@ import com.tamurakei.maebashifamilycalendar.domain.repository.ExternalUrlLaunche
 import com.tamurakei.maebashifamilycalendar.domain.repository.KosodateRepository
 import com.tamurakei.maebashifamilycalendar.platform.PlatformForegroundObserver
 import com.tamurakei.maebashifamilycalendar.platform.PlatformSwipeBackContainer
+import com.tamurakei.maebashifamilycalendar.platform.PlatformSyncAppTheme
 import com.tamurakei.maebashifamilycalendar.ui.calendar.CalendarScreen
 import com.tamurakei.maebashifamilycalendar.ui.calendar.EventDetailSheet
 import com.tamurakei.maebashifamilycalendar.ui.settings.ChildAndSettingsScreen
 import com.tamurakei.maebashifamilycalendar.ui.theme.KosodateColors
 import com.tamurakei.maebashifamilycalendar.ui.theme.KosodateTheme
+import com.tamurakei.maebashifamilycalendar.ui.theme.LocalIsDarkTheme
 import com.tamurakei.maebashifamilycalendar.ui.viewmodel.KosodateViewModel
 
 private enum class AppDestination {
@@ -50,7 +52,11 @@ fun MaebashiFamilyCalendarApp(
         }
     }
 
-    KosodateTheme {
+    KosodateTheme(themeMode = uiState.settings.themeMode) {
+        PlatformSyncAppTheme(
+            themeMode = uiState.settings.themeMode,
+            isDark = LocalIsDarkTheme.current,
+        )
         Surface(
             modifier = modifier.fillMaxSize(),
             color = KosodateColors.Background,
@@ -98,6 +104,7 @@ fun MaebashiFamilyCalendarApp(
                         onToggleIncludeAmbiguousAge = viewModel::setIncludeAmbiguousAge,
                         onTogglePushEnabled = viewModel::setPushEnabled,
                         onUpdateNotificationTime = viewModel::updateNotificationTime,
+                        onSelectThemeMode = viewModel::setThemeMode,
                         onSelectDataSourceMode = viewModel::setDataSourceMode,
                         onForceRefreshEvents = viewModel::refreshEvents,
                     )

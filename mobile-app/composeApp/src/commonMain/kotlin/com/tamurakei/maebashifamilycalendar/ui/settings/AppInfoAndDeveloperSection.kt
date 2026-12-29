@@ -1,5 +1,6 @@
 package com.tamurakei.maebashifamilycalendar.ui.settings
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Card
@@ -33,9 +35,92 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tamurakei.maebashifamilycalendar.domain.model.EventDataSourceMode
+import com.tamurakei.maebashifamilycalendar.domain.model.ThemeMode
 import com.tamurakei.maebashifamilycalendar.platform.rememberOpenOssLicensesAction
 import com.tamurakei.maebashifamilycalendar.ui.theme.KosodateColors
 import com.tamurakei.maebashifamilycalendar.ui.viewmodel.KosodateUiState
+
+@Composable
+internal fun ThemeModeSectionCard(
+    selectedMode: ThemeMode,
+    onSelectThemeMode: (ThemeMode) -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = KosodateColors.Surface),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        shape = RoundedCornerShape(14.dp),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.DarkMode,
+                    contentDescription = null,
+                    tint = KosodateColors.Primary,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(
+                    text = "表示テーマ",
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = KosodateColors.TextPrimary,
+                )
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "アプリの外観を端末設定・ライト・ダークから選択できます",
+                fontSize = 12.sp,
+                color = KosodateColors.TextSecondary,
+                lineHeight = 17.sp,
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                ThemeMode.entries.forEach { mode ->
+                    val isSelected = selectedMode == mode
+                    Surface(
+                        color = if (isSelected) KosodateColors.PrimaryContainer else KosodateColors.Background,
+                        border = BorderStroke(
+                            width = if (isSelected) 1.5.dp else 1.dp,
+                            color = if (isSelected) KosodateColors.Primary else KosodateColors.Divider,
+                        ),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { onSelectThemeMode(mode) },
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 10.dp, horizontal = 6.dp),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = mode.label,
+                                fontSize = 13.sp,
+                                lineHeight = 16.sp,
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                color = if (isSelected) KosodateColors.OnPrimaryContainer else KosodateColors.TextSecondary,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 internal fun OssLicensesSectionCard() {

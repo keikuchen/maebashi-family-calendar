@@ -60,7 +60,7 @@ import androidx.compose.ui.unit.sp
 import com.tamurakei.maebashifamilycalendar.domain.model.CalendarEventItem
 import com.tamurakei.maebashifamilycalendar.domain.model.ChildEvent
 import com.tamurakei.maebashifamilycalendar.domain.model.ParticipationStatus
-import com.tamurakei.maebashifamilycalendar.platform.PlatformLightSystemBarsForModal
+import com.tamurakei.maebashifamilycalendar.platform.PlatformSystemBarsForModal
 import com.tamurakei.maebashifamilycalendar.platform.rememberAddToCalendarAction
 import com.tamurakei.maebashifamilycalendar.platform.rememberRequestNotificationPermissionAction
 import com.tamurakei.maebashifamilycalendar.ui.theme.KosodateColors
@@ -95,7 +95,7 @@ fun EventDetailSheet(
         containerColor = KosodateColors.Surface,
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
     ) {
-        PlatformLightSystemBarsForModal()
+        PlatformSystemBarsForModal()
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -114,13 +114,13 @@ fun EventDetailSheet(
                     null -> "予約：公式ページ確認"
                 }
                 val reservationBg = when (event.requiresReservation) {
-                    true -> Color(0xFFFDEBD0)
-                    false -> Color(0xFFD5F5E3)
+                    true -> KosodateColors.ReservationRequiredBg
+                    false -> KosodateColors.ReservationNotRequiredBg
                     null -> KosodateColors.SurfaceVariant
                 }
                 val reservationTextColor = when (event.requiresReservation) {
-                    true -> Color(0xFFB9770E)
-                    false -> Color(0xFF1E8449)
+                    true -> KosodateColors.ReservationRequiredText
+                    false -> KosodateColors.ReservationNotRequiredText
                     null -> KosodateColors.TextSecondary
                 }
 

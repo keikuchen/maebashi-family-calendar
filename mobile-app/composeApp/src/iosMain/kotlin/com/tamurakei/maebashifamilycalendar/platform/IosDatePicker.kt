@@ -2,6 +2,7 @@ package com.tamurakei.maebashifamilycalendar.platform
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import com.tamurakei.maebashifamilycalendar.ui.theme.LocalIsDarkTheme
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.datetime.LocalDate
 import platform.Foundation.NSCalendar
@@ -50,7 +51,8 @@ actual fun PlatformBirthDatePickerDialog(
     onDateSelected: (LocalDate) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    DisposableEffect(initialDate, maxDate) {
+    val isDark = LocalIsDarkTheme.current
+    DisposableEffect(initialDate, maxDate, isDark) {
         val presenter = findTopMostViewController()
         if (presenter == null) {
             onDismiss()
@@ -60,6 +62,7 @@ actual fun PlatformBirthDatePickerDialog(
         val sheetController = BirthDatePickerSheetViewController(
             initialDate = initialDate,
             maxDate = maxDate,
+            isDark = isDark,
             onDateSelected = onDateSelected,
             onDismiss = onDismiss,
         )
@@ -82,7 +85,8 @@ actual fun PlatformTimePickerDialog(
     onTimeSelected: (hour: Int, minute: Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    DisposableEffect(initialHour, initialMinute) {
+    val isDark = LocalIsDarkTheme.current
+    DisposableEffect(initialHour, initialMinute, isDark) {
         val presenter = findTopMostViewController()
         if (presenter == null) {
             onDismiss()
@@ -92,6 +96,7 @@ actual fun PlatformTimePickerDialog(
         val sheetController = NotificationTimePickerSheetViewController(
             initialHour = initialHour,
             initialMinute = initialMinute,
+            isDark = isDark,
             onTimeSelected = onTimeSelected,
             onDismiss = onDismiss,
         )
@@ -110,6 +115,7 @@ actual fun PlatformTimePickerDialog(
 private class BirthDatePickerSheetViewController(
     private val initialDate: LocalDate,
     private val maxDate: LocalDate,
+    private val isDark: Boolean,
     private val onDateSelected: (LocalDate) -> Unit,
     private val onDismiss: () -> Unit,
 ) : UIViewController(nibName = null, bundle = null) {
@@ -118,9 +124,16 @@ private class BirthDatePickerSheetViewController(
     private lateinit var datePicker: UIDatePicker
     private var completed = false
 
+    private val uiStyle: UIUserInterfaceStyle
+        get() = if (isDark) {
+            UIUserInterfaceStyle.UIUserInterfaceStyleDark
+        } else {
+            UIUserInterfaceStyle.UIUserInterfaceStyleLight
+        }
+
     init {
         modalPresentationStyle = UIModalPresentationPageSheet
-        overrideUserInterfaceStyle = UIUserInterfaceStyle.UIUserInterfaceStyleLight
+        overrideUserInterfaceStyle = uiStyle
     }
 
     fun markDismissedByDispose() {
@@ -130,8 +143,14 @@ private class BirthDatePickerSheetViewController(
     override fun viewDidLoad() {
         super.viewDidLoad()
 
-        overrideUserInterfaceStyle = UIUserInterfaceStyle.UIUserInterfaceStyleLight
-        view.backgroundColor = UIColor.whiteColor
+        val surfaceBg = if (isDark) rgbColor(0x1B, 0x21, 0x1E) else UIColor.whiteColor
+        val cancelTint = if (isDark) rgbColor(0x9E, 0xA9, 0xA3) else rgbColor(0x60, 0x6F, 0x7B)
+        val titleTint = if (isDark) rgbColor(0xEC, 0xF1, 0xEE) else rgbColor(0x2C, 0x3E, 0x50)
+        val confirmTint = if (isDark) rgbColor(0x4D, 0xBD, 0x8A) else rgbColor(0x2E, 0x7D, 0x5B)
+        val dividerBg = if (isDark) rgbColor(0x2E, 0x38, 0x33) else rgbColor(0xE2, 0xDF, 0xD7)
+
+        overrideUserInterfaceStyle = uiStyle
+        view.backgroundColor = surfaceBg
 
         sheetPresentationController?.apply {
             detents = listOf(UISheetPresentationControllerDetent.mediumDetent())
@@ -141,19 +160,14 @@ private class BirthDatePickerSheetViewController(
         // 上部ヘッダー（キャンセル / タイトル / 決定）
         val headerView = UIView().apply {
             translatesAutoresizingMaskIntoConstraints = false
-            backgroundColor = UIColor.whiteColor
+            backgroundColor = surfaceBg
         }
 
         val cancelButton = UIButton.buttonWithType(UIButtonTypeSystem).apply {
             translatesAutoresizingMaskIntoConstraints = false
             setTitle("キャンセル", forState = UIControlStateNormal)
             titleLabel?.font = UIFont.systemFontOfSize(16.0)
-            tintColor = UIColor(
-                red = 0x6B / 255.0,
-                green = 0x72 / 255.0,
-                blue = 0x80 / 255.0,
-                alpha = 1.0,
-            )
+            tintColor = cancelTint
             addAction(
                 UIAction.actionWithHandler { _ ->
                     if (!completed) {
@@ -171,24 +185,14 @@ private class BirthDatePickerSheetViewController(
             translatesAutoresizingMaskIntoConstraints = false
             text = "生年月日を選択"
             font = UIFont.boldSystemFontOfSize(17.0)
-            textColor = UIColor(
-                red = 0x1F / 255.0,
-                green = 0x29 / 255.0,
-                blue = 0x37 / 255.0,
-                alpha = 1.0,
-            )
+            textColor = titleTint
         }
 
         val confirmButton = UIButton.buttonWithType(UIButtonTypeSystem).apply {
             translatesAutoresizingMaskIntoConstraints = false
             setTitle("決定", forState = UIControlStateNormal)
             titleLabel?.font = UIFont.boldSystemFontOfSize(16.0)
-            tintColor = UIColor(
-                red = 0x1E / 255.0,
-                green = 0x7E / 255.0,
-                blue = 0x5C / 255.0,
-                alpha = 1.0,
-            )
+            tintColor = confirmTint
             addAction(
                 UIAction.actionWithHandler { _ ->
                     if (!completed) {
@@ -205,17 +209,12 @@ private class BirthDatePickerSheetViewController(
 
         val divider = UIView().apply {
             translatesAutoresizingMaskIntoConstraints = false
-            backgroundColor = UIColor(
-                red = 0xE5 / 255.0,
-                green = 0xE7 / 255.0,
-                blue = 0xEB / 255.0,
-                alpha = 1.0,
-            )
+            backgroundColor = dividerBg
         }
 
         datePicker = UIDatePicker().apply {
             translatesAutoresizingMaskIntoConstraints = false
-            overrideUserInterfaceStyle = UIUserInterfaceStyle.UIUserInterfaceStyleLight
+            overrideUserInterfaceStyle = uiStyle
             datePickerMode = UIDatePickerMode.UIDatePickerModeDate
             preferredDatePickerStyle = UIDatePickerStyle.UIDatePickerStyleWheels
             locale = NSLocale("ja_JP")
@@ -274,6 +273,7 @@ private class BirthDatePickerSheetViewController(
 private class NotificationTimePickerSheetViewController(
     private val initialHour: Int,
     private val initialMinute: Int,
+    private val isDark: Boolean,
     private val onTimeSelected: (Int, Int) -> Unit,
     private val onDismiss: () -> Unit,
 ) : UIViewController(nibName = null, bundle = null) {
@@ -282,9 +282,16 @@ private class NotificationTimePickerSheetViewController(
     private lateinit var timePicker: UIDatePicker
     private var completed = false
 
+    private val uiStyle: UIUserInterfaceStyle
+        get() = if (isDark) {
+            UIUserInterfaceStyle.UIUserInterfaceStyleDark
+        } else {
+            UIUserInterfaceStyle.UIUserInterfaceStyleLight
+        }
+
     init {
         modalPresentationStyle = UIModalPresentationPageSheet
-        overrideUserInterfaceStyle = UIUserInterfaceStyle.UIUserInterfaceStyleLight
+        overrideUserInterfaceStyle = uiStyle
     }
 
     fun markDismissedByDispose() {
@@ -294,8 +301,14 @@ private class NotificationTimePickerSheetViewController(
     override fun viewDidLoad() {
         super.viewDidLoad()
 
-        overrideUserInterfaceStyle = UIUserInterfaceStyle.UIUserInterfaceStyleLight
-        view.backgroundColor = UIColor.whiteColor
+        val surfaceBg = if (isDark) rgbColor(0x1B, 0x21, 0x1E) else UIColor.whiteColor
+        val cancelTint = if (isDark) rgbColor(0x9E, 0xA9, 0xA3) else rgbColor(0x60, 0x6F, 0x7B)
+        val titleTint = if (isDark) rgbColor(0xEC, 0xF1, 0xEE) else rgbColor(0x2C, 0x3E, 0x50)
+        val confirmTint = if (isDark) rgbColor(0x4D, 0xBD, 0x8A) else rgbColor(0x2E, 0x7D, 0x5B)
+        val dividerBg = if (isDark) rgbColor(0x2E, 0x38, 0x33) else rgbColor(0xE2, 0xDF, 0xD7)
+
+        overrideUserInterfaceStyle = uiStyle
+        view.backgroundColor = surfaceBg
 
         sheetPresentationController?.apply {
             detents = listOf(UISheetPresentationControllerDetent.mediumDetent())
@@ -304,19 +317,14 @@ private class NotificationTimePickerSheetViewController(
 
         val headerView = UIView().apply {
             translatesAutoresizingMaskIntoConstraints = false
-            backgroundColor = UIColor.whiteColor
+            backgroundColor = surfaceBg
         }
 
         val cancelButton = UIButton.buttonWithType(UIButtonTypeSystem).apply {
             translatesAutoresizingMaskIntoConstraints = false
             setTitle("キャンセル", forState = UIControlStateNormal)
             titleLabel?.font = UIFont.systemFontOfSize(16.0)
-            tintColor = UIColor(
-                red = 0x6B / 255.0,
-                green = 0x72 / 255.0,
-                blue = 0x80 / 255.0,
-                alpha = 1.0,
-            )
+            tintColor = cancelTint
             addAction(
                 UIAction.actionWithHandler { _ ->
                     if (!completed) {
@@ -334,24 +342,14 @@ private class NotificationTimePickerSheetViewController(
             translatesAutoresizingMaskIntoConstraints = false
             text = "配信時刻を選択"
             font = UIFont.boldSystemFontOfSize(17.0)
-            textColor = UIColor(
-                red = 0x1F / 255.0,
-                green = 0x29 / 255.0,
-                blue = 0x37 / 255.0,
-                alpha = 1.0,
-            )
+            textColor = titleTint
         }
 
         val confirmButton = UIButton.buttonWithType(UIButtonTypeSystem).apply {
             translatesAutoresizingMaskIntoConstraints = false
             setTitle("決定", forState = UIControlStateNormal)
             titleLabel?.font = UIFont.boldSystemFontOfSize(16.0)
-            tintColor = UIColor(
-                red = 0x1E / 255.0,
-                green = 0x7E / 255.0,
-                blue = 0x5C / 255.0,
-                alpha = 1.0,
-            )
+            tintColor = confirmTint
             addAction(
                 UIAction.actionWithHandler { _ ->
                     if (!completed) {
@@ -371,17 +369,12 @@ private class NotificationTimePickerSheetViewController(
 
         val divider = UIView().apply {
             translatesAutoresizingMaskIntoConstraints = false
-            backgroundColor = UIColor(
-                red = 0xE5 / 255.0,
-                green = 0xE7 / 255.0,
-                blue = 0xEB / 255.0,
-                alpha = 1.0,
-            )
+            backgroundColor = dividerBg
         }
 
         timePicker = UIDatePicker().apply {
             translatesAutoresizingMaskIntoConstraints = false
-            overrideUserInterfaceStyle = UIUserInterfaceStyle.UIUserInterfaceStyleLight
+            overrideUserInterfaceStyle = uiStyle
             datePickerMode = UIDatePickerMode.UIDatePickerModeTime
             preferredDatePickerStyle = UIDatePickerStyle.UIDatePickerStyleWheels
             locale = NSLocale("ja_JP")
@@ -441,6 +434,14 @@ private class NotificationTimePickerSheetViewController(
         }
     }
 }
+
+@OptIn(ExperimentalForeignApi::class)
+private fun rgbColor(red: Int, green: Int, blue: Int): UIColor = UIColor(
+    red = red / 255.0,
+    green = green / 255.0,
+    blue = blue / 255.0,
+    alpha = 1.0,
+)
 
 @OptIn(ExperimentalForeignApi::class)
 private fun findTopMostViewController(): UIViewController? {

@@ -8,6 +8,7 @@ import com.tamurakei.maebashifamilycalendar.domain.model.EventDataSourceMode
 import com.tamurakei.maebashifamilycalendar.domain.model.EventSyncState
 import com.tamurakei.maebashifamilycalendar.domain.model.EventTag
 import com.tamurakei.maebashifamilycalendar.domain.model.ParticipationStatus
+import com.tamurakei.maebashifamilycalendar.domain.model.ThemeMode
 import com.tamurakei.maebashifamilycalendar.domain.model.UserSettings
 import com.tamurakei.maebashifamilycalendar.domain.repository.ExternalUrlLauncher
 import com.tamurakei.maebashifamilycalendar.domain.repository.KosodateRepository
@@ -513,6 +514,16 @@ class KosodateViewModel(
      */
     fun setPushEnabled(enabled: Boolean) {
         val updated = uiState.value.settings.copy(pushEnabled = enabled)
+        viewModelScope.launch {
+            repository.updateSettings(updated)
+        }
+    }
+
+    /**
+     * 表示テーマ（端末設定 / ライト / ダーク）の切り替え
+     */
+    fun setThemeMode(themeMode: ThemeMode) {
+        val updated = uiState.value.settings.copy(themeMode = themeMode)
         viewModelScope.launch {
             repository.updateSettings(updated)
         }

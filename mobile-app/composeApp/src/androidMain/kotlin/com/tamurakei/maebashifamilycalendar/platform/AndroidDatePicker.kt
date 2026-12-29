@@ -5,6 +5,7 @@ import android.app.TimePickerDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalContext
+import com.tamurakei.maebashifamilycalendar.ui.theme.LocalIsDarkTheme
 import kotlinx.datetime.LocalDate
 import java.util.Calendar
 
@@ -16,11 +17,18 @@ actual fun PlatformBirthDatePickerDialog(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val isDark = LocalIsDarkTheme.current
+    val dialogTheme = if (isDark) {
+        android.R.style.Theme_DeviceDefault_Dialog_Alert
+    } else {
+        android.R.style.Theme_DeviceDefault_Light_Dialog_Alert
+    }
 
-    DisposableEffect(context, initialDate, maxDate) {
+    DisposableEffect(context, initialDate, maxDate, isDark) {
         var settled = false
         val dialog = DatePickerDialog(
             context,
+            dialogTheme,
             { _, year, monthZeroBased, dayOfMonth ->
                 settled = true
                 onDateSelected(LocalDate(year, monthZeroBased + 1, dayOfMonth))
@@ -70,11 +78,18 @@ actual fun PlatformTimePickerDialog(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val isDark = LocalIsDarkTheme.current
+    val dialogTheme = if (isDark) {
+        android.R.style.Theme_DeviceDefault_Dialog_Alert
+    } else {
+        android.R.style.Theme_DeviceDefault_Light_Dialog_Alert
+    }
 
-    DisposableEffect(context, initialHour, initialMinute) {
+    DisposableEffect(context, initialHour, initialMinute, isDark) {
         var settled = false
         val dialog = TimePickerDialog(
             context,
+            dialogTheme,
             { _, hourOfDay, minute ->
                 settled = true
                 onTimeSelected(hourOfDay, minute)
