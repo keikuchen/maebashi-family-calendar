@@ -59,6 +59,7 @@ kotlin {
             implementation(compose.preview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.androidx.appcompat)
+            implementation(libs.androidx.core.splashscreen)
             implementation(libs.play.services.oss.licenses)
             implementation(libs.ktor.client.okhttp)
         }
