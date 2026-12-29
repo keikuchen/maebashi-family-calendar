@@ -51,6 +51,12 @@ class AndroidThemeSystemBarsSpecTest {
     }
 
     @Test
+    fun ossLicensesHeaderColor_matchesAppSurfaceInLightAndDark() {
+        assertEquals(0xFFFFFFFF.toInt(), ossLicensesHeaderSurfaceColor(isDark = false))
+        assertEquals(0xFF1B211E.toInt(), ossLicensesHeaderSurfaceColor(isDark = true))
+    }
+
+    @Test
     fun iosInfoPlist_doesNotForceLightUserInterfaceStyle() {
         val candidates = listOf(
             File("../iosApp/iosApp/Info.plist"),
