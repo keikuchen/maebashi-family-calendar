@@ -22,11 +22,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -49,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -286,52 +286,51 @@ fun CalendarScreen(
             .asPaddingValues()
             .calculateBottomPadding()
 
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 28.dp + navBarBottomPadding),
+        // カレンダー（HorizontalPager＋42セル）が縦スクロール時に破棄→再生成されて引っかかるのを防ぐため、
+        // LazyColumn ではなく verticalScroll 付き Column でカレンダーをメモリ上に保持したままスクロールする
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = 28.dp + navBarBottomPadding),
         ) {
-            item {
-                HorizontalPager(
-                    state = pagerState,
-                    modifier = Modifier.fillMaxWidth(),
-                ) { page ->
-                    val pageMonthStart = minMonthStart.plus(DatePeriod(months = page))
-                    MonthCalendarGrid(
-                        year = pageMonthStart.year,
-                        month = pageMonthStart.monthNumber,
-                        today = uiState.today,
-                        selectedDate = uiState.selectedDate,
-                        eventsByDate = uiState.eventsByDate,
-                        onSelectDate = onSelectDate,
-                    )
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxWidth(),
+            ) { page ->
+                val pageMonthStart = remember(minMonthStart, page) {
+                    minMonthStart.plus(DatePeriod(months = page))
                 }
-            }
-
-            item {
-                SelectedDateListHeader(
+                MonthCalendarGrid(
+                    year = pageMonthStart.year,
+                    month = pageMonthStart.monthNumber,
+                    today = uiState.today,
                     selectedDate = uiState.selectedDate,
-                    eventCount = uiState.selectedDateEvents.size,
-                    selectedTag = uiState.selectedTag,
+                    eventsByDate = uiState.eventsByDate,
+                    onSelectDate = onSelectDate,
                 )
             }
 
+            SelectedDateListHeader(
+                selectedDate = uiState.selectedDate,
+                eventCount = uiState.selectedDateEvents.size,
+                selectedTag = uiState.selectedTag,
+            )
+
             if (uiState.selectedDateEvents.isEmpty()) {
-                item {
-                    EmptyDayEventsPlaceholder(
-                        selectedTag = uiState.selectedTag,
-                        hasRegisteredChildren = uiState.children.isNotEmpty(),
-                        onOpenSettings = onOpenSettings,
-                    )
-                }
+                EmptyDayEventsPlaceholder(
+                    selectedTag = uiState.selectedTag,
+                    hasRegisteredChildren = uiState.children.isNotEmpty(),
+                    onOpenSettings = onOpenSettings,
+                )
             } else {
-                items(
-                    items = uiState.selectedDateEvents,
-                    key = { it.event.id },
-                ) { item ->
-                    CalendarEventCard(
-                        item = item,
-                        onClick = { onEventClick(item) },
-                    )
+                uiState.selectedDateEvents.forEach { item ->
+                    key(item.event.id) {
+                        CalendarEventCard(
+                            item = item,
+                            onClick = { onEventClick(item) },
+                        )
+                    }
                 }
             }
         }

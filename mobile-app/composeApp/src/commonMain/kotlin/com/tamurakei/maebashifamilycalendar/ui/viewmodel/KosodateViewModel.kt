@@ -62,16 +62,16 @@ data class KosodateUiState(
             }
         }
     /**
-     * 日付ごとの対象イベント一覧マップ（カレンダーグリッドの件数・ドット表示用）
+     * 日付ごとの対象イベント一覧マップ（カレンダーグリッドの件数・ドット表示用、状態生成時に1度だけ計算）
      */
-    val eventsByDate: Map<LocalDate, List<CalendarEventItem>>
-        get() = monthlyEvents.groupBy { it.event.eventDate }
+    val eventsByDate: Map<LocalDate, List<CalendarEventItem>> =
+        monthlyEvents.groupBy { it.event.eventDate }
 
     /**
-     * 現在選択中の日付のイベント一覧（開始時刻順）
+     * 現在選択中の日付のイベント一覧（開始時刻順、状態生成時に1度だけ計算）
      */
-    val selectedDateEvents: List<CalendarEventItem>
-        get() = eventsByDate[selectedDate]
+    val selectedDateEvents: List<CalendarEventItem> =
+        eventsByDate[selectedDate]
             ?.sortedWith(compareBy({ it.event.startTime }, { it.event.title }))
             .orEmpty()
 
