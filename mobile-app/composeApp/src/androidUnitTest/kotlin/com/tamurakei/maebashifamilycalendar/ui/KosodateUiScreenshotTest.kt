@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.tamurakei.maebashifamilycalendar.data.MaebashiSeedDataSource
@@ -20,6 +21,7 @@ import com.tamurakei.maebashifamilycalendar.domain.model.UserSettings
 import com.tamurakei.maebashifamilycalendar.ui.calendar.CalendarScreen
 import com.tamurakei.maebashifamilycalendar.ui.calendar.EventDetailSheet
 import com.tamurakei.maebashifamilycalendar.ui.settings.ChildAndSettingsScreen
+import com.tamurakei.maebashifamilycalendar.ui.settings.DisclaimerDialog
 import com.tamurakei.maebashifamilycalendar.ui.theme.KosodateTheme
 import com.tamurakei.maebashifamilycalendar.ui.viewmodel.KosodateUiState
 import kotlinx.datetime.LocalDate
@@ -547,6 +549,69 @@ class KosodateUiScreenshotTest {
         }
         composeTestRule.onRoot().captureRoboImage(
             filePath = "build/outputs/roborazzi/settings_dark_mode.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun settingsScreen_appInfoSection() {
+        val state = baseUiState()
+        composeTestRule.setContent {
+            KosodateTheme {
+                ChildAndSettingsScreen(
+                    uiState = state,
+                    onBackToCalendar = {},
+                    onSaveChild = { _, _, _, _ -> },
+                    onDeleteChild = {},
+                    onClearValidationMessage = {},
+                    onToggleIncludeAmbiguousAge = {},
+                    onTogglePushEnabled = {},
+                    onUpdateNotificationTime = { _, _ -> },
+                    onSelectThemeMode = {},
+                    onSelectDataSourceMode = {},
+                    onForceRefreshEvents = {},
+                    onOpenUrl = {},
+                )
+            }
+        }
+        composeTestRule.onNodeWithText("バージョン").performScrollTo()
+        composeTestRule.waitForIdle()
+        composeTestRule.onRoot().captureRoboImage(
+            filePath = "build/outputs/roborazzi/settings_app_info.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun settingsScreen_disclaimerDialogLight() {
+        composeTestRule.setContent {
+            KosodateTheme(themeMode = ThemeMode.LIGHT) {
+                DisclaimerDialog(
+                    onDismiss = {},
+                    onOpenUrl = {},
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNode(isDialog()).captureRoboImage(
+            filePath = "build/outputs/roborazzi/settings_disclaimer_dialog_light.png",
+            roborazziOptions = screenshotOptions,
+        )
+    }
+
+    @Test
+    fun settingsScreen_disclaimerDialogDark() {
+        composeTestRule.setContent {
+            KosodateTheme(themeMode = ThemeMode.DARK) {
+                DisclaimerDialog(
+                    onDismiss = {},
+                    onOpenUrl = {},
+                )
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.onNode(isDialog()).captureRoboImage(
+            filePath = "build/outputs/roborazzi/settings_disclaimer_dialog_dark.png",
             roborazziOptions = screenshotOptions,
         )
     }

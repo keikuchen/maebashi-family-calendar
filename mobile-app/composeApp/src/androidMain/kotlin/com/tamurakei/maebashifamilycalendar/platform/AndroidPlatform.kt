@@ -40,11 +40,10 @@ class AndroidExternalUrlLauncher(
 ) : ExternalUrlLauncher {
 
     override fun openUrl(url: String) {
-        val trimmed = url.trim()
-        if (trimmed.isEmpty()) return
+        val safeUrl = normalizeSafeWebUrl(url) ?: return
 
         runCatching {
-            val uri = Uri.parse(trimmed)
+            val uri = Uri.parse(safeUrl)
             val intent = Intent(Intent.ACTION_VIEW, uri).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 // Custom Tabs セッション用のエクストラを付与（対応ブラウザで高速表示）

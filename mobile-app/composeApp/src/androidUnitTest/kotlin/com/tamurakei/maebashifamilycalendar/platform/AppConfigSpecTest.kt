@@ -3,7 +3,9 @@ package com.tamurakei.maebashifamilycalendar.platform
 import android.content.Context
 import android.content.res.Configuration
 import com.tamurakei.maebashifamilycalendar.R
+import com.tamurakei.maebashifamilycalendar.ui.settings.AppLegalInfo
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -81,5 +83,45 @@ class AppConfigSpecTest {
             .count()
         assertEquals("Both Debug and Release iOS target configs must use unified Bundle ID", 2, bundleIdMatches)
         assertTrue("Legacy jp.maebashi.kosodate Bundle ID must be removed", !pbxproj.contains("jp.maebashi.kosodate"))
+    }
+
+    @Test
+    fun publicLegalDocsMeetSecurityAndStoreComplianceInvariants() {
+        val repoRoot = resolveIosAppRoot().canonicalFile.parentFile.parentFile
+        val docsDir = File(repoRoot, "docs")
+        val privacyHtml = File(docsDir, "privacy-policy.html")
+        val supportHtml = File(docsDir, "index.html")
+        assertTrue("Missing docs/privacy-policy.html", privacyHtml.isFile)
+        assertTrue("Missing docs/index.html", supportHtml.isFile)
+
+        val privacyText = privacyHtml.readText()
+        val supportText = supportHtml.readText()
+
+        listOf(privacyText, supportText).forEach { html ->
+            assertFalse("Static legal HTML must not include script tags", html.contains("<script", ignoreCase = true))
+            assertTrue("Support email must be present", html.contains(AppLegalInfo.SUPPORT_EMAIL))
+            val blankLinkTags = Regex("""<a\b[^>]*target="_blank"[^>]*>""").findAll(html).toList()
+            blankLinkTags.forEach { match ->
+                assertTrue(
+                    "External target=_blank link must include rel=noopener noreferrer: ${match.value}",
+                    match.value.contains("""rel="noopener noreferrer""""),
+                )
+            }
+        }
+
+        // プライバシーポリシー必須要素
+        assertTrue(privacyText.contains("端末内"))
+        assertTrue(privacyText.contains("保護者"))
+        assertTrue(privacyText.contains("バックアップ"))
+
+        // サポート・免責事項ページ必須要素（Google Play 政府機関アプリポリシー対応）
+        assertTrue(supportText.contains("非公式アプリ"))
+        assertTrue(supportText.contains("privacy-policy.html"))
+        AppLegalInfo.OFFICIAL_INFO_SOURCES.forEach { source ->
+            assertTrue(
+                "Support page must list official source URL: ${source.url}",
+                supportText.contains(source.url),
+            )
+        }
     }
 }

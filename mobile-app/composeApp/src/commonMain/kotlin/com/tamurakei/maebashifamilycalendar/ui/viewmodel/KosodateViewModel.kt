@@ -12,6 +12,7 @@ import com.tamurakei.maebashifamilycalendar.domain.model.ThemeMode
 import com.tamurakei.maebashifamilycalendar.domain.model.UserSettings
 import com.tamurakei.maebashifamilycalendar.domain.repository.ExternalUrlLauncher
 import com.tamurakei.maebashifamilycalendar.domain.repository.KosodateRepository
+import com.tamurakei.maebashifamilycalendar.platform.normalizeSafeWebUrl
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -545,12 +546,11 @@ class KosodateViewModel(
     }
 
     /**
-     * 主催者URLまたはサブ媒体URLを外部ブラウザで開く
+     * 主催者URLまたはサブ媒体URL・公開サポート/プライバシーポリシーURLを外部ブラウザで開く
      */
     fun openEventUrl(url: String) {
-        if (url.isNotBlank()) {
-            urlLauncher.openUrl(url)
-        }
+        val safeUrl = normalizeSafeWebUrl(url) ?: return
+        urlLauncher.openUrl(safeUrl)
     }
 
     /**

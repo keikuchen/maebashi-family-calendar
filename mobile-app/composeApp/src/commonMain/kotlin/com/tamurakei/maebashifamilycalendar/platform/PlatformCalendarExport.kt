@@ -44,7 +44,7 @@ fun buildCalendarExportPayload(event: ChildEvent): CalendarExportPayload {
         else -> cleanAddress
     }
 
-    val cleanUrl = event.primarySourceUrl.trim().takeIf { it.isNotEmpty() }
+    val cleanUrl = normalizeSafeWebUrl(event.primarySourceUrl)
     val notesParts = buildList {
         val summary = event.summary.trim()
         if (summary.isNotEmpty()) {

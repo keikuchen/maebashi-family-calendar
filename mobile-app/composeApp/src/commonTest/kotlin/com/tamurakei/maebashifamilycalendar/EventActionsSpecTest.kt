@@ -20,10 +20,12 @@ import com.tamurakei.maebashifamilycalendar.domain.repository.LocalNotificationS
 import com.tamurakei.maebashifamilycalendar.domain.usecase.AgeFilterEngine
 import com.tamurakei.maebashifamilycalendar.domain.usecase.NotificationPlanner
 import com.tamurakei.maebashifamilycalendar.platform.buildCalendarExportPayload
+import com.tamurakei.maebashifamilycalendar.platform.normalizeSafeWebUrl
 import com.tamurakei.maebashifamilycalendar.ui.calendar.buildEventExternalLinks
 import com.tamurakei.maebashifamilycalendar.ui.calendar.buildEventWebSearchQuery
 import com.tamurakei.maebashifamilycalendar.ui.calendar.buildEventWebSearchUrl
 import com.tamurakei.maebashifamilycalendar.ui.calendar.buildVenueMapQuery
+import com.tamurakei.maebashifamilycalendar.ui.settings.AppLegalInfo
 import com.tamurakei.maebashifamilycalendar.ui.viewmodel.KosodateViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -247,6 +249,96 @@ class EventActionsSpecTest {
                 buildVenueMapQuery(hiyoshiEvent.copy(venueName = abstractVenue, address = null)),
                 "Expected null map query for venue='$abstractVenue'",
             )
+        }
+    }
+
+    @Test
+    fun safeWebUrl_acceptsOnlyValidHttpAndHttpsAndFiltersExternalLinks() {
+        assertEquals(
+            "https://www.city.maebashi.gunma.jp/kosodate/sample.html?a=1#top",
+            normalizeSafeWebUrl("  https://www.city.maebashi.gunma.jp/kosodate/sample.html?a=1#top  "),
+        )
+        assertEquals(
+            "http://example.org/events",
+            normalizeSafeWebUrl("http://example.org/events"),
+        )
+        assertEquals(
+            "https://EXAMPLE.ORG/path",
+            normalizeSafeWebUrl("HTTPS://EXAMPLE.ORG/path"),
+        )
+        assertEquals(
+            "https://example.org:8443/events",
+            normalizeSafeWebUrl("https://example.org:8443/events"),
+        )
+
+        // 危険スキーム・不正形式・資格情報付き・バックスラッシュ・不正ポートはすべて拒否する
+        val blockedUrls = listOf(
+            "",
+            "   ",
+            "javascript:alert(1)",
+            "tel:09012345678",
+            "sms:09012345678",
+            "mailto:apps@tamurakei.com",
+            "file:///etc/passwd",
+            "content://com.android.contacts/data/1",
+            "intent://scan/#Intent;scheme=zxing;end",
+            "https://city.maebashi.gunma.jp@evil.example/phish",
+            "https://trusted.jp\\@evil.example/",
+            "https://\\evil.example/",
+            "https://example.org:abc/path",
+            "https://example.org:70000/path",
+            "https://example.org:/path",
+            "https://example.org/path with space",
+            "https://example.org/a\nb",
+            "https://",
+            "https:///no-host",
+            "https://.invalid.example/",
+        )
+        blockedUrls.forEach { bad ->
+            assertNull(normalizeSafeWebUrl(bad), "Expected null for unsafe URL: $bad")
+        }
+
+        // カレンダー追加ペイロード生成時にも不正スキームURLを除外する
+        val unsafeUrlPayload = buildCalendarExportPayload(
+            ChildEvent(
+                id = "evt_unsafe_url",
+                dedupKey = "k:unsafe",
+                title = "テストイベント",
+                summary = "概要",
+                eventDate = testToday,
+                venueName = "前橋市子育てひろば",
+                tags = listOf(EventTag.MOVE),
+                primarySourceUrl = "javascript:alert(1)",
+            ),
+        )
+        assertNull(unsafeUrlPayload.url)
+        assertFalse(unsafeUrlPayload.notes.contains("javascript:"))
+
+        // buildEventExternalLinks も不正スキームをボタン一覧から除外する
+        val filteredLinks = buildEventExternalLinks(
+            primarySourceUrl = "https://www.city.maebashi.gunma.jp/",
+            subSourceUrls = listOf(
+                "javascript:alert(1)",
+                "tel:027-000-0000",
+                "intent://evil",
+                "https://www.igoo.info/events/event/1/",
+            ),
+        )
+        assertEquals(
+            listOf(
+                "https://www.city.maebashi.gunma.jp/",
+                "https://www.igoo.info/events/event/1/",
+            ),
+            filteredLinks.map { it.url },
+        )
+
+        // アプリ情報・免責事項で参照する全公開URLが安全なHTTPS URLであること
+        assertEquals(AppLegalInfo.PRIVACY_POLICY_URL, normalizeSafeWebUrl(AppLegalInfo.PRIVACY_POLICY_URL))
+        assertEquals(AppLegalInfo.SUPPORT_PAGE_URL, normalizeSafeWebUrl(AppLegalInfo.SUPPORT_PAGE_URL))
+        assertTrue(AppLegalInfo.OFFICIAL_INFO_SOURCES.isNotEmpty())
+        AppLegalInfo.OFFICIAL_INFO_SOURCES.forEach { source ->
+            assertEquals(source.url, normalizeSafeWebUrl(source.url))
+            assertTrue(source.url.startsWith("https://"))
         }
     }
 }

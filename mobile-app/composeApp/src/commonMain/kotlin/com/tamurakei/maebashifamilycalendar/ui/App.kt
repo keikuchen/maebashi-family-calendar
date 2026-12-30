@@ -107,6 +107,7 @@ fun MaebashiFamilyCalendarApp(
                         onSelectThemeMode = viewModel::setThemeMode,
                         onSelectDataSourceMode = viewModel::setDataSourceMode,
                         onForceRefreshEvents = viewModel::refreshEvents,
+                        onOpenUrl = viewModel::openEventUrl,
                     )
                 }
             }

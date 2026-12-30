@@ -165,7 +165,7 @@ internal fun NotificationSettingsSectionCard(
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "※「行く」または「興味あり」にチェックしたイベントのみ、開催前日に通知します（未設定・行かないイベントは通知されません）。",
+                        text = "※「行く」または「興味あり」にチェックしたイベントのみ、開催前日に通知します。",
                         fontSize = 12.sp,
                         color = KosodateColors.TextSecondary,
                         lineHeight = 17.sp,
