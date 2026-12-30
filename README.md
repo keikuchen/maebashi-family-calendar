@@ -7,6 +7,7 @@
 ```text
 .
 ├── crawler/      # Python製 データ収集・対象年齢正規化・5タグ分類・名寄せパイプライン
+├── docs/         # GitHub Pages 向け公開ページ（サポート・免責事項・プライバシーポリシー）
 └── mobile-app/   # Compose Multiplatform (Android / iOS) ネイティブアプリ
 ```
 
@@ -46,8 +47,13 @@ PYTHONPATH=crawler python3 -m src.pipeline
 
 Compose Multiplatform（Kotlin Multiplatform）プロジェクトです。
 
-- **Android**: Android Studio で `mobile-app/` を開いて実行、または `./gradlew :composeApp:assembleDebug`
+- **Android**: Android Studio で `mobile-app/` を開いて実行、または `./mobile-app/gradlew -p mobile-app :composeApp:assembleDebug`
 - **iOS**: Xcode で `mobile-app/iosApp/iosApp.xcodeproj` を開いて実行
+- **iOS OSS ライセンス一覧の同期・検証**:
+  - 依存ライブラリを追加・更新した場合は以下を実行して `Settings.bundle/Acknowledgements.plist` を再生成します（PR CI の `:composeApp:checkIosAcknowledgements` で差分を自動検知します）。
+  ```bash
+  ./mobile-app/gradlew -p mobile-app :composeApp:syncIosAcknowledgements
+  ```
 
 > [!NOTE]
 > ローカル環境固有の設定（`local.properties`、`.env`、署名鍵、Firebase設定ファイル等）は `.gitignore` で除外されています。
