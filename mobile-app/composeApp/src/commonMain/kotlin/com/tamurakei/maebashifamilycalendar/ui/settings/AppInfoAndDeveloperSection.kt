@@ -90,13 +90,6 @@ internal fun ThemeModeSectionCard(
                     color = KosodateColors.TextPrimary,
                 )
             }
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "アプリの外観を端末設定・ライト・ダークから選択できます",
-                fontSize = 12.sp,
-                color = KosodateColors.TextSecondary,
-                lineHeight = 17.sp,
-            )
             Spacer(modifier = Modifier.height(12.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -165,7 +158,6 @@ internal fun AppInfoSectionCard(
             AppInfoActionRow(
                 icon = Icons.Outlined.Info,
                 title = "免責事項・このアプリについて",
-                subtitle = "非公式アプリである旨・情報源・自動収集データのご注意",
                 trailingIcon = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 onClick = { showDisclaimerDialog = true },
             )
@@ -177,7 +169,6 @@ internal fun AppInfoSectionCard(
             AppInfoActionRow(
                 icon = Icons.Outlined.PrivacyTip,
                 title = "プライバシーポリシー",
-                subtitle = "情報の取り扱いについて（外部ページ）",
                 trailingIcon = Icons.AutoMirrored.Rounded.OpenInNew,
                 onClick = { onOpenUrl(AppLegalInfo.PRIVACY_POLICY_URL) },
             )
@@ -189,7 +180,6 @@ internal fun AppInfoSectionCard(
             AppInfoActionRow(
                 icon = Icons.Outlined.SupportAgent,
                 title = "サポート・お問い合わせ",
-                subtitle = "よくある質問・掲載修正のご依頼（外部ページ）",
                 trailingIcon = Icons.AutoMirrored.Rounded.OpenInNew,
                 onClick = { onOpenUrl(AppLegalInfo.SUPPORT_PAGE_URL) },
             )
@@ -201,7 +191,6 @@ internal fun AppInfoSectionCard(
             AppInfoActionRow(
                 icon = Icons.Outlined.Description,
                 title = "オープンソースライセンス",
-                subtitle = "本アプリで使用しているオープンソースソフトウェア一覧",
                 trailingIcon = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
                 onClick = openOssLicenses,
             )
@@ -247,7 +236,6 @@ internal fun AppInfoSectionCard(
 private fun AppInfoActionRow(
     icon: ImageVector,
     title: String,
-    subtitle: String,
     trailingIcon: ImageVector,
     onClick: () -> Unit,
 ) {
@@ -255,35 +243,27 @@ private fun AppInfoActionRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 13.dp),
+            .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = KosodateColors.Primary,
-                    modifier = Modifier.size(18.dp),
-                )
-                Text(
-                    text = title,
-                    fontSize = 14.sp,
-                    lineHeight = 18.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = KosodateColors.TextPrimary,
-                )
-            }
-            Spacer(modifier = Modifier.height(3.dp))
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = KosodateColors.Primary,
+                modifier = Modifier.size(18.dp),
+            )
             Text(
-                text = subtitle,
-                fontSize = 12.sp,
-                color = KosodateColors.TextSecondary,
-                lineHeight = 16.sp,
+                text = title,
+                fontSize = 14.sp,
+                lineHeight = 18.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = KosodateColors.TextPrimary,
             )
         }
         Icon(
