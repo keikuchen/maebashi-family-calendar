@@ -54,6 +54,7 @@ fun ChildAndSettingsScreen(
     onSelectThemeMode: (ThemeMode) -> Unit = {},
     onSelectDataSourceMode: (EventDataSourceMode) -> Unit = {},
     onForceRefreshEvents: () -> Unit = {},
+    onOpenUrl: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -131,10 +132,10 @@ fun ChildAndSettingsScreen(
                 onSelectThemeMode = onSelectThemeMode,
             )
 
-            // 5. アプリ情報・オープンソースライセンスセクション
-            OssLicensesSectionCard()
+            // 5. アプリ情報セクション（免責事項・プライバシーポリシー・サポート・OSSライセンス・バージョン）
+            AppInfoSectionCard(onOpenUrl = onOpenUrl)
 
-            // 5. Debug ビルド限定：開発者メニュー（Release ビルドでは isDebugMenuAvailable が常に false）
+            // 6. Debug ビルド限定：開発者メニュー（Release ビルドでは isDebugMenuAvailable が常に false）
             if (uiState.isDebugMenuAvailable) {
                 DeveloperMenuSectionCard(
                     uiState = uiState,

@@ -101,9 +101,8 @@ private class IosNotificationCenterDelegate :
  */
 class IosExternalUrlLauncher : ExternalUrlLauncher {
     override fun openUrl(url: String) {
-        val trimmed = url.trim()
-        if (trimmed.isEmpty()) return
-        val nsUrl = NSURL.URLWithString(trimmed) ?: return
+        val safeUrl = normalizeSafeWebUrl(url) ?: return
+        val nsUrl = NSURL.URLWithString(safeUrl) ?: return
         UIApplication.sharedApplication.openURL(
             url = nsUrl,
             options = emptyMap<Any?, Any>(),

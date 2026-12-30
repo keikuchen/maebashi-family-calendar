@@ -61,6 +61,7 @@ import com.tamurakei.maebashifamilycalendar.domain.model.CalendarEventItem
 import com.tamurakei.maebashifamilycalendar.domain.model.ChildEvent
 import com.tamurakei.maebashifamilycalendar.domain.model.ParticipationStatus
 import com.tamurakei.maebashifamilycalendar.platform.PlatformSystemBarsForModal
+import com.tamurakei.maebashifamilycalendar.platform.normalizeSafeWebUrl
 import com.tamurakei.maebashifamilycalendar.platform.rememberAddToCalendarAction
 import com.tamurakei.maebashifamilycalendar.platform.rememberRequestNotificationPermissionAction
 import com.tamurakei.maebashifamilycalendar.ui.theme.KosodateColors
@@ -603,8 +604,7 @@ internal fun buildEventExternalLinks(
     subSourceUrls: List<String>,
 ): List<EventExternalLink> {
     val categorizedUrls = (listOf(primarySourceUrl) + subSourceUrls)
-        .map { it.trim() }
-        .filter { it.isNotEmpty() }
+        .mapNotNull { normalizeSafeWebUrl(it) }
         .distinct()
         .map { url -> url to detectLinkCategory(url) }
         .sortedBy { (_, category) -> category.priority }

@@ -66,7 +66,7 @@ actual fun rememberAddToCalendarAction(): (ChildEvent) -> Unit = remember {
                 if (payload.notes.isNotEmpty()) {
                     notes = payload.notes
                 }
-                payload.url?.let { urlStr ->
+                payload.url?.let(::normalizeSafeWebUrl)?.let { urlStr ->
                     URL = NSURL.URLWithString(urlStr)
                 }
                 allDay = payload.isAllDay
