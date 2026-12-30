@@ -151,3 +151,5 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+
+apply(from = rootProject.file("gradle/ios-acknowledgements.gradle.kts"))

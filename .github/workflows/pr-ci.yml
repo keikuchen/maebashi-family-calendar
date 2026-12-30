@@ -147,11 +147,11 @@ jobs:
             cp /tmp/roborazzi-baseline/*.png mobile-app/composeApp/build/outputs/roborazzi/
           fi
 
-      - name: Run Android unit tests, Roborazzi comparison & Release build verification
+      - name: Run Android unit tests, Roborazzi comparison, Release build & iOS OSS license sync check
         run: |
           set -euo pipefail
           chmod +x mobile-app/gradlew
-          mobile-app/gradlew -p mobile-app :composeApp:compareRoborazziDebug :composeApp:assembleRelease \
+          mobile-app/gradlew -p mobile-app :composeApp:compareRoborazziDebug :composeApp:assembleRelease :composeApp:checkIosAcknowledgements \
             -Drobolectric.dependency.repo.url="${ROBOLECTRIC_REPO_URL}" \
             --stacktrace
 

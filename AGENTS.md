@@ -38,6 +38,9 @@
   - ユニットテスト全件パス
   - Android Release ビルド検証（`lintVitalRelease` 含む）
   - iOS ターゲットのコンパイル確認（KMP / CMP プロジェクトの場合）
+  - iOS OSS ライセンス同期チェック（`:composeApp:checkIosAcknowledgements`）
+- **セキュリティ・法務・ストア審査対応**:
+  - プライバシーポリシー・免責事項・OS 権限・外部 URL 起動・OSS ライセンスに関わる変更時は、実コードとの整合性とストア審査要件（App Store / Google Play 政府機関アプリポリシー・データセーフティ等）を専門の監査観点で事前・事後に確認する。
 - **公開リポジトリ前提の衛生管理**:
   - 秘密鍵・API トークン・個人情報（PII）・ローカル固有設定を絶対にコミットしない。
   - フィルタや除外ワード等をコードに書く場合、特定団体・店舗・食材への恣意的なブロックリストを避け、対外的に納得感のある客観的な基準とコメントを残す。
@@ -68,9 +71,13 @@
   ```bash
   python3 -m unittest discover -s crawler/tests -v
   ```
-- **モバイルアプリ（Android テスト & Release ビルド & iOS コンパイル）**:
+- **モバイルアプリ（Android テスト & Release ビルド & iOS コンパイル & iOS ライセンス同期確認）**:
   ```bash
-  ./mobile-app/gradlew -p mobile-app :composeApp:testDebugUnitTest :composeApp:assembleRelease :composeApp:compileKotlinIosSimulatorArm64 :composeApp:compileKotlinIosArm64
+  ./mobile-app/gradlew -p mobile-app :composeApp:testDebugUnitTest :composeApp:assembleRelease :composeApp:checkIosAcknowledgements :composeApp:compileKotlinIosSimulatorArm64 :composeApp:compileKotlinIosArm64
+  ```
+- **iOS OSS ライセンス一覧（`Settings.bundle/Acknowledgements.plist`）の再生成**（依存ライブラリ追加・更新時）:
+  ```bash
+  ./mobile-app/gradlew -p mobile-app :composeApp:syncIosAcknowledgements
   ```
 
 ### 2.3 クローラー変更 PR の `data-dev` 事前反映ルール
