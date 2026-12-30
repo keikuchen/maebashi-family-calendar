@@ -33,7 +33,8 @@ interface EventRemoteDataSource {
 }
 
 /**
- * GitHub 上に定期配信される `data/events.json` を Ktor で取得する本番用データソース
+ * Cloudflare R2（本番）および GitHub `data-dev` ブランチ（開発・検証）から
+ * 定期配信される `events.json` を Ktor で取得するデータソース
  */
 class KtorEventRemoteDataSource(
     private val feedUrl: String = DEFAULT_EVENTS_FEED_URL,
@@ -57,7 +58,7 @@ class KtorEventRemoteDataSource(
 
     companion object {
         const val PRODUCTION_EVENTS_FEED_URL =
-            "https://raw.githubusercontent.com/keikuchen/maebashi-family-calendar/data/events.json"
+            "https://maebashi-family-calendar.tamurakei.com/events.json"
         const val DEV_EVENTS_FEED_URL =
             "https://raw.githubusercontent.com/keikuchen/maebashi-family-calendar/data-dev/events.json"
         const val DEFAULT_EVENTS_FEED_URL = PRODUCTION_EVENTS_FEED_URL
