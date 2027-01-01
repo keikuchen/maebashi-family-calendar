@@ -64,7 +64,7 @@
   - スクリーンショットテスト: `mobile-app/composeApp/src/androidUnitTest/kotlin/com/tamurakei/maebashifamilycalendar/ui/KosodateUiScreenshotTest.kt`
 - `crawler/`: Python 3 標準ライブラリのみで動作するデータ収集・正規化・5タグ分類・名寄せパイプライン
 - `.github/workflows/pr-ci.yml`: PR CI（変更パスに応じてクローラーテスト / Android テスト＆Roborazzi UI 差分コメント投稿＆Release ビルド検証を実行。`develop` / `main` プッシュ時に Gradle・Robolectric キャッシュを事前生成）
-- `.github/workflows/crawl-events.yml`: イベントデータ収集ワークフロー（`main` 定期実行 → `data` ブランチ / 手動実行 → `data-dev` ブランチ）
+- `.github/workflows/crawl-events.yml`: イベントデータ収集ワークフロー（`main` 定期・手動実行 → `data` ブランチ更新 & `production` Environment 経由で Cloudflare R2 本番配信 / 非 `main` ブランチでの手動実行 → `data-dev` ブランチ）
 
 ### 2.2 ローカル検証コマンド
 - **クローラー単体テスト**:

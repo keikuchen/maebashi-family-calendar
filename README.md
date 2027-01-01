@@ -24,9 +24,9 @@
 
 ソースコードと自動更新されるイベント JSON を分離して管理しています。
 
-- **`main`**: 本番ソースコード（GitHub Actions の定期実行は `main` のみ稼働し、`data` ブランチへ出力）
-- **`develop`**: 開発用ソースコード（GitHub Actions の手動実行時は `data-dev` ブランチへ出力）
-- **`data`**: 本番アプリ配信用データ専用ブランチ（`events.json` のみ）
+- **`main`**: 本番ソースコード（GitHub Actions の定期実行・`main` 向け手動実行で `data` ブランチおよび本番用 Cloudflare R2 へ出力）
+- **`develop`**: 開発用ソースコード（非 `main` ブランチ向け手動実行時は `data-dev` ブランチへ出力）
+- **`data`**: 本番イベント JSON の履歴・正本データ専用ブランチ（`events.json` のみ。本番アプリは Cloudflare R2 カスタムドメイン `https://maebashi-family-calendar.tamurakei.com/events.json` から取得）
 - **`data-dev`**: 開発・実機検証用データ専用ブランチ（Debug ビルドの開発者メニューから切替可能）
 
 ## 開発・テスト

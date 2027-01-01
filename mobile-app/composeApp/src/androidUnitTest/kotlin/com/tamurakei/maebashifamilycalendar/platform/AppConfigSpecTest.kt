@@ -3,6 +3,7 @@ package com.tamurakei.maebashifamilycalendar.platform
 import android.content.Context
 import android.content.res.Configuration
 import com.tamurakei.maebashifamilycalendar.R
+import com.tamurakei.maebashifamilycalendar.data.KtorEventRemoteDataSource
 import com.tamurakei.maebashifamilycalendar.ui.settings.AppLegalInfo
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -113,6 +114,28 @@ class AppConfigSpecTest {
         assertTrue(privacyText.contains("端末内"))
         assertTrue(privacyText.contains("保護者"))
         assertTrue(privacyText.contains("バックアップ"))
+        assertTrue(
+            "Privacy policy must reference Cloudflare as the production JSON CDN provider",
+            privacyText.contains("Cloudflare（Cloudflare, Inc.）"),
+        )
+        assertFalse(
+            "Privacy policy must no longer reference GitHub as the production JSON delivery host",
+            privacyText.contains("GitHub（GitHub, Inc.）"),
+        )
+
+        // 本番イベント JSON 配信 URL（Cloudflare R2 カスタムドメイン）整合性
+        assertEquals(
+            "https://maebashi-family-calendar.tamurakei.com/events.json",
+            KtorEventRemoteDataSource.PRODUCTION_EVENTS_FEED_URL,
+        )
+        assertEquals(
+            KtorEventRemoteDataSource.PRODUCTION_EVENTS_FEED_URL,
+            KtorEventRemoteDataSource.DEFAULT_EVENTS_FEED_URL,
+        )
+        assertFalse(
+            "Production feed URL must not point to raw.githubusercontent.com",
+            KtorEventRemoteDataSource.PRODUCTION_EVENTS_FEED_URL.contains("raw.githubusercontent.com"),
+        )
 
         // サポート・免責事項ページ必須要素（Google Play 政府機関アプリポリシー対応）
         assertTrue(supportText.contains("非公式アプリ"))
