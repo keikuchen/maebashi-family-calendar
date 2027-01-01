@@ -32,9 +32,7 @@ Included libraries:
 • org.jetbrains.kotlinx:kotlinx-io-bytestring (0.5.4)
 • org.jetbrains.kotlinx:kotlinx-io-core (0.5.4)
 • org.jetbrains.kotlinx:kotlinx-serialization-core (1.7.3)
-• org.jetbrains.kotlinx:kotlinx-serialization-json (1.7.3)
-• org.jetbrains.kotlinx:kotlinx-serialization-json-io (1.7.3)
-• org.jetbrains.kotlinx:kotlinx-serialization-protobuf (1.6.3)</string>
+• org.jetbrains.kotlinx:kotlinx-serialization-json (1.7.3)</string>
 		</dict>
 		<dict>
 			<key>Type</key>
@@ -53,9 +51,6 @@ Included libraries:
 • org.jetbrains.androidx.lifecycle:lifecycle-viewmodel (2.8.4)
 • org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose (2.8.4)
 • org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate (2.8.4)
-• org.jetbrains.androidx.navigation:navigation-common (2.8.0-alpha10)
-• org.jetbrains.androidx.navigation:navigation-compose (2.8.0-alpha10)
-• org.jetbrains.androidx.navigation:navigation-runtime (2.8.0-alpha10)
 • org.jetbrains.androidx.savedstate:savedstate (1.2.2)
 • org.jetbrains.compose.animation:animation (1.7.1)
 • org.jetbrains.compose.animation:animation-core (1.7.1)
@@ -90,19 +85,11 @@ Included libraries:
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
 
 Included libraries:
-• androidx.annotation:annotation (1.8.1)
-• androidx.collection:collection (1.4.2)
-• androidx.datastore:datastore-core (1.1.1)
-• androidx.datastore:datastore-core-okio (1.1.1)
-• androidx.datastore:datastore-preferences-core (1.1.1)
+• androidx.annotation:annotation (1.8.0)
+• androidx.collection:collection (1.4.0)
 • androidx.lifecycle:lifecycle-common (2.8.5)
 • androidx.lifecycle:lifecycle-runtime (2.8.5)
-• androidx.lifecycle:lifecycle-viewmodel (2.8.5)
-• androidx.room:room-common (2.7.0-alpha11)
-• androidx.room:room-runtime (2.7.0-alpha11)
-• androidx.sqlite:sqlite (2.5.0-alpha11)
-• androidx.sqlite:sqlite-bundled (2.5.0-alpha11)
-• androidx.sqlite:sqlite-framework (2.5.0-alpha11)</string>
+• androidx.lifecycle:lifecycle-viewmodel (2.8.5)</string>
 		</dict>
 		<dict>
 			<key>Type</key>
@@ -114,60 +101,16 @@ Included libraries:
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
 
 Included libraries:
-• io.ktor:ktor-client-content-negotiation (3.0.1)
 • io.ktor:ktor-client-core (3.0.1)
 • io.ktor:ktor-client-darwin (3.0.1)
 • io.ktor:ktor-events (3.0.1)
 • io.ktor:ktor-http (3.0.1)
 • io.ktor:ktor-io (3.0.1)
 • io.ktor:ktor-serialization (3.0.1)
-• io.ktor:ktor-serialization-kotlinx (3.0.1)
-• io.ktor:ktor-serialization-kotlinx-json (3.0.1)
 • io.ktor:ktor-sse (3.0.1)
 • io.ktor:ktor-utils (3.0.1)
 • io.ktor:ktor-websocket-serialization (3.0.1)
 • io.ktor:ktor-websockets (3.0.1)</string>
-		</dict>
-		<dict>
-			<key>Type</key>
-			<string>PSGroupSpecifier</string>
-			<key>Title</key>
-			<string>Koin</string>
-			<key>FooterText</key>
-			<string>Copyright 2017-2026 Kotzilla / Koin contributors.
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
-
-Included libraries:
-• io.insert-koin:koin-compose (4.0.0)
-• io.insert-koin:koin-compose-viewmodel (4.0.0)
-• io.insert-koin:koin-core (4.0.0)
-• io.insert-koin:koin-core-viewmodel (4.0.0)</string>
-		</dict>
-		<dict>
-			<key>Type</key>
-			<string>PSGroupSpecifier</string>
-			<key>Title</key>
-			<string>Okio</string>
-			<key>FooterText</key>
-			<string>Copyright 2013 Square, Inc.
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
-
-Included libraries:
-• com.squareup.okio:okio (3.4.0)</string>
-		</dict>
-		<dict>
-			<key>Type</key>
-			<string>PSGroupSpecifier</string>
-			<key>Title</key>
-			<string>Touchlab Stately</string>
-			<key>FooterText</key>
-			<string>Copyright 2018-2026 Touchlab.
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
-
-Included libraries:
-• co.touchlab:stately-concurrency (2.1.0)
-• co.touchlab:stately-concurrent-collections (2.1.0)
-• co.touchlab:stately-strict (2.1.0)</string>
 		</dict>
 		<dict>
 			<key>Type</key>
@@ -178,15 +121,6 @@ Included libraries:
 			<string>Copyright (c) 2011 Google Inc. All rights reserved.
 Bundled via JetBrains Skiko (Compose Multiplatform for iOS).
 Licensed under the BSD 3-Clause License (full text below).</string>
-		</dict>
-		<dict>
-			<key>Type</key>
-			<string>PSGroupSpecifier</string>
-			<key>Title</key>
-			<string>SQLite</string>
-			<key>FooterText</key>
-			<string>Bundled via androidx.sqlite:sqlite-bundled.
-SQLite is in the Public Domain: "The author disclaims copyright to this source code."</string>
 		</dict>
 		<dict>
 			<key>Type</key>

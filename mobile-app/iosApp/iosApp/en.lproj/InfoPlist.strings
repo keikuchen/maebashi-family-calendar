@@ -1,5 +1,4 @@
 CFBundleDisplayName = "FamilyCal";
 CFBundleName = "Maebashi Family Calendar";
-NSUserNotificationUsageDescription = "Used to send reminders the day before selected events.";
 NSCalendarsWriteOnlyAccessUsageDescription = "Used to add selected events to your calendar.";
 NSCalendarsUsageDescription = "Used to add selected events to your calendar.";

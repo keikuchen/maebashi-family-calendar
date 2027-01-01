@@ -1,12 +1,29 @@
 package com.tamurakei.maebashifamilycalendar.data
 
 import io.ktor.client.HttpClient
+import io.ktor.client.HttpClientConfig
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.isSuccess
 import com.tamurakei.maebashifamilycalendar.domain.model.ChildEvent
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+
+internal const val HTTP_CONNECT_TIMEOUT_MILLIS = 15_000L
+internal const val HTTP_SOCKET_TIMEOUT_MILLIS = 15_000L
+internal const val HTTP_REQUEST_TIMEOUT_MILLIS = 20_000L
+
+/**
+ * プラットフォーム共通の Ktor HttpClient タイムアウト設定を適用する（通信ハング防止）
+ */
+internal fun HttpClientConfig<*>.configureDefaultHttpClient() {
+    install(HttpTimeout) {
+        connectTimeoutMillis = HTTP_CONNECT_TIMEOUT_MILLIS
+        socketTimeoutMillis = HTTP_SOCKET_TIMEOUT_MILLIS
+        requestTimeoutMillis = HTTP_REQUEST_TIMEOUT_MILLIS
+    }
+}
 
 /**
  * プラットフォーム固有の Ktor HttpClient（Android: OkHttp / iOS: Darwin）を生成する

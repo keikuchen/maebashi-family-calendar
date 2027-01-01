@@ -4,6 +4,7 @@ import com.tamurakei.maebashifamilycalendar.domain.model.EventDataSourceMode
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.Foundation.NSApplicationSupportDirectory
+import platform.Foundation.NSCachesDirectory
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSString
 import platform.Foundation.NSUTF8StringEncoding
@@ -13,7 +14,7 @@ import platform.Foundation.stringWithContentsOfFile
 import platform.Foundation.writeToFile
 
 /**
- * iOS 向けイベントローカルキャッシュ実装（`Application Support` 配下へアトミックに全件保存）
+ * iOS 向けイベントローカルキャッシュ実装（Apple Data Storage Guidelines に従い iCloud バックアップ対象外の `Library/Caches` 配下へアトミック保存）
  */
 @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
 class IosEventCacheStorage : EventCacheStorage {
@@ -22,7 +23,7 @@ class IosEventCacheStorage : EventCacheStorage {
         val fileName = EventCacheCodec.fileNameFor(mode) ?: return null
         val fileManager = NSFileManager.defaultManager
         val baseUrl = fileManager.URLForDirectory(
-            directory = NSApplicationSupportDirectory,
+            directory = NSCachesDirectory,
             inDomain = NSUserDomainMask,
             appropriateForURL = null,
             create = true,
@@ -38,6 +39,22 @@ class IosEventCacheStorage : EventCacheStorage {
             )
         }
         return "$basePath/$fileName"
+    }
+
+    private fun cleanupLegacyBackupCache(mode: EventDataSourceMode) {
+        val fileName = EventCacheCodec.fileNameFor(mode) ?: return
+        val fileManager = NSFileManager.defaultManager
+        val legacyUrl = fileManager.URLForDirectory(
+            directory = NSApplicationSupportDirectory,
+            inDomain = NSUserDomainMask,
+            appropriateForURL = null,
+            create = false,
+            error = null,
+        ) ?: return
+        val legacyPath = "${legacyUrl.path ?: return}/$fileName"
+        if (fileManager.fileExistsAtPath(legacyPath)) {
+            fileManager.removeItemAtPath(path = legacyPath, error = null)
+        }
     }
 
     override fun load(mode: EventDataSourceMode): CachedEventsSnapshot? {
@@ -61,5 +78,6 @@ class IosEventCacheStorage : EventCacheStorage {
             encoding = NSUTF8StringEncoding,
             error = null,
         )
+        cleanupLegacyBackupCache(mode)
     }
 }

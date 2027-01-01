@@ -12,6 +12,7 @@
 		A10000000000000000000017 /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000016 /* Settings.bundle */; };
 		A10000000000000000000019 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000018 /* Assets.xcassets */; };
 		A1000000000000000000001D /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001A /* InfoPlist.strings */; };
+		A1000000000000000000001F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001E /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +24,7 @@
 		A10000000000000000000018 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1000000000000000000001B /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A1000000000000000000001C /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A1000000000000000000001E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -53,6 +55,7 @@
 				A10000000000000000000016 /* Settings.bundle */,
 				A10000000000000000000018 /* Assets.xcassets */,
 				A1000000000000000000001A /* InfoPlist.strings */,
+				A1000000000000000000001E /* PrivacyInfo.xcprivacy */,
 			);
 			path = iosApp;
 			sourceTree = "<group>";
@@ -127,6 +130,7 @@
 				A10000000000000000000017 /* Settings.bundle in Resources */,
 				A10000000000000000000019 /* Assets.xcassets in Resources */,
 				A1000000000000000000001D /* InfoPlist.strings in Resources */,
+				A1000000000000000000001F /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
