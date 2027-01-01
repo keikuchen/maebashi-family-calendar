@@ -3,8 +3,19 @@ package com.tamurakei.maebashifamilycalendar.platform
 import android.content.Context
 import android.content.res.Configuration
 import com.tamurakei.maebashifamilycalendar.R
+import com.tamurakei.maebashifamilycalendar.data.AndroidEventCacheStorage
+import com.tamurakei.maebashifamilycalendar.data.CachedEventsSnapshot
+import com.tamurakei.maebashifamilycalendar.data.EventCacheCodec
+import com.tamurakei.maebashifamilycalendar.data.EventsFeedResponse
+import com.tamurakei.maebashifamilycalendar.data.HTTP_CONNECT_TIMEOUT_MILLIS
+import com.tamurakei.maebashifamilycalendar.data.HTTP_REQUEST_TIMEOUT_MILLIS
+import com.tamurakei.maebashifamilycalendar.data.HTTP_SOCKET_TIMEOUT_MILLIS
 import com.tamurakei.maebashifamilycalendar.data.KtorEventRemoteDataSource
+import com.tamurakei.maebashifamilycalendar.data.createPlatformHttpClient
+import com.tamurakei.maebashifamilycalendar.domain.model.EventDataSourceMode
 import com.tamurakei.maebashifamilycalendar.ui.settings.AppLegalInfo
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.pluginOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -66,24 +77,82 @@ class AppConfigSpecTest {
         assertTrue(jaContent.contains("CFBundleName = \"まえばしおでかけカレンダー\";"))
         assertTrue(jaContent.contains("NSCalendarsWriteOnlyAccessUsageDescription = \"選択したイベントをカレンダーに登録するために使用します\";"))
         assertTrue(jaContent.contains("NSCalendarsUsageDescription = \"選択したイベントをカレンダーに登録するために使用します\";"))
-        assertTrue(jaContent.contains("NSUserNotificationUsageDescription = \"前日にイベントの通知を送信します\";"))
+        assertFalse(
+            "Non-standard NSUserNotificationUsageDescription must be removed from ja InfoPlist.strings",
+            jaContent.contains("NSUserNotificationUsageDescription"),
+        )
 
         val enContent = enStrings.readText()
         assertTrue(enContent.contains("CFBundleDisplayName = \"FamilyCal\";"))
         assertTrue(enContent.contains("CFBundleName = \"Maebashi Family Calendar\";"))
         assertTrue(enContent.contains("NSCalendarsWriteOnlyAccessUsageDescription = \"Used to add selected events to your calendar.\";"))
+        assertFalse(
+            "Non-standard NSUserNotificationUsageDescription must be removed from en InfoPlist.strings",
+            enContent.contains("NSUserNotificationUsageDescription"),
+        )
 
         val infoPlist = File(iosRoot, "iosApp/Info.plist").readText()
         assertTrue(infoPlist.contains("<string>選択したイベントをカレンダーに登録するために使用します</string>"))
-        assertTrue(infoPlist.contains("<string>前日にイベントの通知を送信します</string>"))
+        assertFalse(
+            "Non-standard NSUserNotificationUsageDescription must be removed from Info.plist",
+            infoPlist.contains("NSUserNotificationUsageDescription"),
+        )
         assertTrue(!infoPlist.contains("子育てイベント"))
 
+        val privacyManifest = File(iosRoot, "iosApp/PrivacyInfo.xcprivacy")
+        assertTrue("Missing iosApp/PrivacyInfo.xcprivacy", privacyManifest.isFile)
+        val privacyManifestText = privacyManifest.readText()
+        assertTrue(privacyManifestText.contains("<key>NSPrivacyTracking</key>"))
+        assertTrue(privacyManifestText.contains("<false/>"))
+        assertTrue(privacyManifestText.contains("<key>NSPrivacyCollectedDataTypes</key>"))
+        assertTrue(privacyManifestText.contains("<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>"))
+        assertTrue(privacyManifestText.contains("<string>C617.1</string>"))
+        assertTrue(privacyManifestText.contains("<string>NSPrivacyAccessedAPICategorySystemBootTime</string>"))
+        assertTrue(privacyManifestText.contains("<string>35F9.1</string>"))
+
         val pbxproj = File(iosRoot, "iosApp.xcodeproj/project.pbxproj").readText()
+        assertTrue(
+            "PrivacyInfo.xcprivacy must be bundled in Xcode Resources phase",
+            pbxproj.contains("PrivacyInfo.xcprivacy in Resources"),
+        )
         val bundleIdMatches = Regex("""PRODUCT_BUNDLE_IDENTIFIER = com\.tamurakei\.maebashifamilycalendar;""")
             .findAll(pbxproj)
             .count()
         assertEquals("Both Debug and Release iOS target configs must use unified Bundle ID", 2, bundleIdMatches)
         assertTrue("Legacy jp.maebashi.kosodate Bundle ID must be removed", !pbxproj.contains("jp.maebashi.kosodate"))
+    }
+
+    @Test
+    fun androidHttpClientHasTimeoutsAndEventCacheUsesCacheDirOnly() {
+        val httpClient = createPlatformHttpClient()
+        try {
+            val timeoutPlugin = httpClient.pluginOrNull(HttpTimeout)
+            assertTrue("HttpTimeout plugin must be installed on platform HttpClient", timeoutPlugin != null)
+            assertEquals(15_000L, HTTP_CONNECT_TIMEOUT_MILLIS)
+            assertEquals(15_000L, HTTP_SOCKET_TIMEOUT_MILLIS)
+            assertEquals(20_000L, HTTP_REQUEST_TIMEOUT_MILLIS)
+        } finally {
+            httpClient.close()
+        }
+
+        val appContext: Context = RuntimeEnvironment.getApplication()
+        val prodFileName = EventCacheCodec.fileNameFor(EventDataSourceMode.PRODUCTION)!!
+        val legacyFile = File(appContext.filesDir, prodFileName).apply {
+            parentFile?.mkdirs()
+            writeText("legacy")
+        }
+        val cacheStorage = AndroidEventCacheStorage(appContext)
+        val snapshot = CachedEventsSnapshot(
+            feed = EventsFeedResponse(generatedAt = "2027-01-01T08:00:00+09:00", events = emptyList()),
+            savedAtEpochMillis = 1_767_222_000_000L,
+        )
+
+        cacheStorage.save(EventDataSourceMode.PRODUCTION, snapshot)
+
+        val cachedFile = File(appContext.cacheDir, prodFileName)
+        assertTrue("Event cache must be saved under cacheDir (excluded from Auto Backup)", cachedFile.isFile)
+        assertFalse("Legacy event cache in filesDir must be cleaned up on save", legacyFile.exists())
+        assertEquals(snapshot, cacheStorage.load(EventDataSourceMode.PRODUCTION))
     }
 
     @Test

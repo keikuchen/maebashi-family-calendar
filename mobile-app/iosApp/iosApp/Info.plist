@@ -42,8 +42,6 @@
 	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
-	<key>NSUserNotificationUsageDescription</key>
-	<string>前日にイベントの通知を送信します</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>選択したイベントをカレンダーに登録するために使用します</string>
 	<key>NSCalendarsUsageDescription</key>
