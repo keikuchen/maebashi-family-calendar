@@ -100,6 +100,8 @@ class AppConfigSpecTest {
         val infoPlist = File(iosRoot, "iosApp/Info.plist").readText()
         assertTrue(infoPlist.contains("<string>選択したイベントをカレンダーに登録するために使用します</string>"))
         assertTrue(infoPlist.contains("<key>ITSAppUsesNonExemptEncryption</key>"))
+        assertTrue(infoPlist.contains("<key>UISupportedInterfaceOrientations</key>"))
+        assertTrue(infoPlist.contains("<string>UIInterfaceOrientationPortrait</string>"))
         assertFalse(
             "Non-standard NSUserNotificationUsageDescription must be removed from Info.plist",
             infoPlist.contains("NSUserNotificationUsageDescription"),
@@ -126,6 +128,10 @@ class AppConfigSpecTest {
             .findAll(pbxproj)
             .count()
         assertEquals("Both Debug and Release iOS target configs must use unified Bundle ID", 2, bundleIdMatches)
+        val deviceFamilyMatches = Regex("""TARGETED_DEVICE_FAMILY = "1";""")
+            .findAll(pbxproj)
+            .count()
+        assertEquals("Both Debug and Release iOS target configs must target iPhone only", 2, deviceFamilyMatches)
         assertTrue("Legacy jp.maebashi.kosodate Bundle ID must be removed", !pbxproj.contains("jp.maebashi.kosodate"))
     }
 
