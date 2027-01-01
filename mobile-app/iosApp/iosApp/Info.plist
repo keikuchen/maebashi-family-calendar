@@ -42,6 +42,8 @@
 	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>選択したイベントをカレンダーに登録するために使用します</string>
 	<key>NSCalendarsUsageDescription</key>

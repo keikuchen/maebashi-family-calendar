@@ -1,6 +1,7 @@
 package com.tamurakei.maebashifamilycalendar.platform
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
 import com.tamurakei.maebashifamilycalendar.R
 import com.tamurakei.maebashifamilycalendar.data.AndroidEventCacheStorage
@@ -49,6 +50,11 @@ class AppConfigSpecTest {
         val appContext: Context = RuntimeEnvironment.getApplication()
         assertEquals("com.tamurakei.maebashifamilycalendar", appContext.packageName)
         assertEquals(R.string.app_name, appContext.applicationInfo.labelRes)
+        assertEquals(
+            "AndroidManifest must explicitly disable cleartext HTTP traffic for API 26+",
+            0,
+            appContext.applicationInfo.flags and ApplicationInfo.FLAG_USES_CLEARTEXT_TRAFFIC,
+        )
 
         val enConfig = Configuration(appContext.resources.configuration).apply {
             setLocale(Locale.ENGLISH)
@@ -93,6 +99,7 @@ class AppConfigSpecTest {
 
         val infoPlist = File(iosRoot, "iosApp/Info.plist").readText()
         assertTrue(infoPlist.contains("<string>選択したイベントをカレンダーに登録するために使用します</string>"))
+        assertTrue(infoPlist.contains("<key>ITSAppUsesNonExemptEncryption</key>"))
         assertFalse(
             "Non-standard NSUserNotificationUsageDescription must be removed from Info.plist",
             infoPlist.contains("NSUserNotificationUsageDescription"),
