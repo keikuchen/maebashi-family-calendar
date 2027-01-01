@@ -2,59 +2,151 @@ name: Crawl Maebashi Childcare Events
 
 on:
   schedule:
-    # 毎日 JST 08:00 (UTC 23:00) および JST 18:00 (UTC 09:00) に実行
+    # GitHub Actions の仕様上、schedule（定期実行）はデフォルトブランチ (main) でのみ実行される
+    # 毎日 JST 08:00 (UTC 23:00) および JST 18:00 (UTC 09:00) に本番 data ブランチ＆Cloudflare R2 を更新
     - cron: "0 23 * * *"
     - cron: "0 9 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 concurrency:
-  group: crawl-maebashi-events
+  group: crawl-maebashi-events-${{ github.ref == 'refs/heads/main' && 'data' || 'data-dev' }}
   cancel-in-progress: false
 
 jobs:
   crawl-and-publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.publish_git.outputs.changed }}
+    env:
+      TARGET_DATA_BRANCH: ${{ github.ref == 'refs/heads/main' && 'data' || 'data-dev' }}
+      DATA_DIR: /tmp/data-worktree
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Checkout code branch
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Run crawler unit tests
         run: python3 -m unittest discover -s crawler/tests -v
 
+      - name: Prepare target data branch worktree
+        run: |
+          set -euo pipefail
+          rm -rf "$DATA_DIR"
+          if git ls-remote --exit-code --heads origin "$TARGET_DATA_BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$TARGET_DATA_BRANCH":"refs/remotes/origin/$TARGET_DATA_BRANCH" --depth=1
+            git worktree add -B "$TARGET_DATA_BRANCH" "$DATA_DIR" "origin/$TARGET_DATA_BRANCH"
+          else
+            git worktree add --orphan -b "$TARGET_DATA_BRANCH" "$DATA_DIR"
+          fi
+
       - name: Crawl live Maebashi event sources
         env:
           PYTHONPATH: crawler
-        run: python3 -m src.export_events --output data/events.json
-
-      - name: Commit and push updated events.json if events changed
         run: |
-          python3 - <<'EOF'
-          import json, subprocess, sys
+          set -euo pipefail
+          if [ -f "$DATA_DIR/events.json" ]; then
+            python3 -m src.export_events \
+              --output /tmp/events.json \
+              --previous-events "$DATA_DIR/events.json"
+          else
+            python3 -m src.export_events --output /tmp/events.json
+          fi
+
+      - name: Publish events.json to target data branch
+        id: publish_git
+        run: |
+          set -euo pipefail
+          CHANGED=false
+          python3 - "$DATA_DIR/events.json" "/tmp/events.json" <<'EOF'
+          import json, shutil, sys
+          prev_path, next_path = sys.argv[1], sys.argv[2]
           try:
-              prev_raw = subprocess.check_output(["git", "show", "HEAD:data/events.json"], text=True)
-              prev_events = json.loads(prev_raw).get("events", [])
+              with open(prev_path, "r", encoding="utf-8") as f:
+                  prev_events = json.load(f).get("events", [])
           except Exception:
               prev_events = None
-          with open("data/events.json", "r", encoding="utf-8") as f:
+          with open(next_path, "r", encoding="utf-8") as f:
               curr_events = json.load(f).get("events", [])
           if prev_events == curr_events:
               print("No changes in event entries; skipping commit.")
-              subprocess.check_call(["git", "checkout", "--", "data/events.json"])
           else:
               print(f"Detected event changes: {len(curr_events)} events.")
+              shutil.copyfile(next_path, prev_path)
           EOF
-          if [ -n "$(git status --porcelain data/events.json)" ]; then
+
+          cd "$DATA_DIR"
+          if [ -n "$(git status --porcelain events.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/events.json
-            git commit -m "chore(data): update Maebashi childcare events"
-            git push
+            git add events.json
+            git commit -m "chore($TARGET_DATA_BRANCH): update Maebashi childcare events"
+            git push origin "$TARGET_DATA_BRANCH"
+            CHANGED=true
           fi
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+
+  deploy-r2:
+    needs: crawl-and-publish
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    # GitHub Environment (production) 側でも Deployment branch を main のみに制限し、
+    # 非 main ブランチから本番 R2 Secrets へアクセスできない多層防御を構成する
+    environment: production
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout production data branch (events.json)
+        uses: actions/checkout@v7
+        with:
+          ref: data
+          fetch-depth: 1
+
+      - name: Deploy production events.json to Cloudflare R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          R2_BUCKET_NAME: maebashi-family-calendar
+          EVENTS_CHANGED: ${{ needs.crawl-and-publish.outputs.changed }}
+        run: |
+          set -euo pipefail
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "::error::Missing required R2 secrets in production environment (R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY)."
+            exit 1
+          fi
+
+          if [ ! -f "events.json" ]; then
+            echo "::error::events.json was not found on data branch."
+            exit 1
+          fi
+
+          ENDPOINT_URL="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          LOCAL_MD5=$(python3 -c 'import hashlib; print(hashlib.md5(open("events.json", "rb").read()).hexdigest())')
+          REMOTE_ETAG=$(aws s3api head-object \
+            --bucket "$R2_BUCKET_NAME" \
+            --key "events.json" \
+            --endpoint-url "$ENDPOINT_URL" \
+            --query ETag \
+            --output text 2>/dev/null | tr -d '"' || true)
+
+          # 内容変更がないかつ R2 側と MD5/ETag が一致していればアップロードをスキップし、クライアントの If-None-Match (304) を維持する
+          if [ "$EVENTS_CHANGED" != "true" ] && [ -n "$REMOTE_ETAG" ] && [ "$LOCAL_MD5" = "$REMOTE_ETAG" ]; then
+            echo "R2 events.json already matches local MD5 ($LOCAL_MD5); skipping upload to preserve ETag."
+            exit 0
+          fi
+
+          aws s3 cp "events.json" "s3://${R2_BUCKET_NAME}/events.json" \
+            --endpoint-url "$ENDPOINT_URL" \
+            --content-type "application/json; charset=utf-8" \
+            --cache-control "public, max-age=300"
+
+          echo "Successfully deployed events.json to Cloudflare R2 (https://maebashi-family-calendar.tamurakei.com/events.json)."

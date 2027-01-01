@@ -1,0 +1,4 @@
+CFBundleDisplayName = "おでかけカレンダー";
+CFBundleName = "まえばしおでかけカレンダー";
+NSCalendarsWriteOnlyAccessUsageDescription = "選択したイベントをカレンダーに登録するために使用します";
+NSCalendarsUsageDescription = "選択したイベントをカレンダーに登録するために使用します";

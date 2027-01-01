@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MaebashiKosodate.OssLicenses" parent="Theme.AppCompat.Light">
+    <style name="Theme.MaebashiFamilyCalendar" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+
+    <style name="Theme.MaebashiFamilyCalendar.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
+        <item name="postSplashScreenTheme">@style/Theme.MaebashiFamilyCalendar</item>
+    </style>
+
+    <style name="Theme.MaebashiFamilyCalendar.OssLicenses" parent="Theme.AppCompat.DayNight">
         <item name="colorPrimary">#FFFFFF</item>
         <item name="colorPrimaryDark">#FFFFFF</item>
-        <item name="colorAccent">#1E7E5C</item>
-        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="colorAccent">#2E7D5B</item>
+        <item name="android:windowBackground">#FAF9F6</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>

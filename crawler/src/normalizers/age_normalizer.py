@@ -24,6 +24,9 @@ class AgeRangeResult:
 _MILESTONE_MONTHS: tuple[tuple[str, int], ...] = (
     ("首すわり", 4),
     ("首がすわ", 4),
+    ("首が据わ", 4),
+    ("首のすわ", 4),
+    ("首の座", 4),
     ("首据わり", 4),
     ("寝返り", 5),
     ("ねがえり", 5),
@@ -38,12 +41,14 @@ _MILESTONE_MONTHS: tuple[tuple[str, int], ...] = (
     ("つかまり立ち", 10),
     ("つたい歩き", 10),
     ("伝い歩き", 10),
+    ("歩行前", 11),
     ("よちよち歩き", 12),
     ("よちよち", 12),
     ("あんよ", 12),
     ("ひとり歩き", 12),
     ("一人歩き", 12),
     ("歩き始め", 12),
+    ("歩ける", 12),
 )
 
 _AMBIGUOUS_KEYWORDS: tuple[str, ...] = (
@@ -63,18 +68,39 @@ _AMBIGUOUS_KEYWORDS: tuple[str, ...] = (
 )
 
 
+_FEE_LINE_PREFIX_RE = re.compile(
+    r"^\s*(?:料金|参加費|入場料|観覧料|材料費|費用|チケット|申込・受付)\s*[:：]"
+)
+_PRICING_TIER_SNIPPET_RE = re.compile(
+    r"(?:無料|半額|割引|有料|\d[\d,]*\s*円)"
+)
+
+
 def _extract_age_text_from_description(description: str) -> str:
     if not description:
         return ""
     norm_desc = unicodedata.normalize("NFKC", description)
-    patterns = [
-        r"(?:対象年齢|対象者|対象)\s*[：:・は]\s*([^\n。]+)",
-        r"((?:生後\d+[ヶかカ箇]?月|0歳|1歳|2歳|3歳|4歳|5歳|未就学児|未就園児|乳幼児|首すわり|ハイハイ|よちよち|年少|年中|年長|小学生)[^\n。]{0,30})",
+    # 1. 明示的な「対象: 〜」「対象年齢: 〜」表記を最優先で抽出
+    m_explicit = re.search(r"(?:対象年齢|対象者|対象)\s*[：:・は]\s*([^\n。]+)", norm_desc)
+    if m_explicit:
+        return m_explicit.group(1).strip()
+
+    # 2. ラベル無しの暗黙抽出では、料金行（「料金: 500円 ※5歳以下無料」「（小学生 500円）」等）を除外する
+    #    ※「5歳以下無料」は全年齢対象かつ5歳以下無料の料金条件であり、対象年齢制限ではないため
+    non_fee_lines = [
+        line for line in norm_desc.splitlines()
+        if not _FEE_LINE_PREFIX_RE.match(line)
     ]
-    for pat in patterns:
-        m = re.search(pat, norm_desc)
-        if m:
-            return m.group(1).strip()
+    non_fee_text = "\n".join(non_fee_lines)
+    implicit_pat = (
+        r"((?:生後\d+[ヶかカ箇]?月|0歳|1歳|2歳|3歳|4歳|5歳|未就学児|未就園児|乳幼児|"
+        r"首すわり|ハイハイ|よちよち|年少|年中|年長|小学生)[^\n。]{0,30})"
+    )
+    for m_imp in re.finditer(implicit_pat, non_fee_text):
+        snippet = m_imp.group(1).strip()
+        if _PRICING_TIER_SNIPPET_RE.search(snippet):
+            continue
+        return snippet
     return ""
 
 
@@ -85,14 +111,20 @@ def _parse_bound_token(token: str, is_upper: bool) -> Optional[int]:
         return None
 
     # 1. マイルストーン表記
-    for kw, months in _MILESTONE_MONTHS:
-        if kw in t:
-            return months
+    # ただし上限解析(is_upper=True)で「首が据わった0歳」のように明示年齢が併記されている場合は年齢側を優先する
+    has_explicit_age = bool(re.search(r"\d+\s*(?:歳|才|ヶ月|か月|カ月|箇月|月齢)", t))
+    if not (is_upper and has_explicit_age):
+        for kw, months in _MILESTONE_MONTHS:
+            if kw in t:
+                # 単独の「歩ける子」は下限(12ヶ月〜)であり、12ヶ月ちょうどに限定しない
+                if is_upper and kw == "歩ける" and not any(k in t for k in ("まで", "未満", "前")):
+                    return None
+                return months
 
     # 2. 学年・区分表記
     if "未就学" in t or "就学前" in t or "入学前" in t:
         return 71 if is_upper else 0
-    if "未就園" in t or "入園前" in t:
+    if "未就園" in t or "入園前" in t or "就園前" in t or "登園前" in t:
         return 35 if is_upper else 0
     if "乳幼児" in t:
         return 71 if is_upper else 0
@@ -104,10 +136,23 @@ def _parse_bound_token(token: str, is_upper: bool) -> Optional[int]:
         return 59 if is_upper else 48
     if "年長" in t:
         return 71 if is_upper else 60
-    if "幼児" in t:
-        return 71 if is_upper else 36
+    # 「小中学生」表記（小学1年=6歳=72ヶ月 〜 中学3年=14歳11ヶ月=179ヶ月）
+    if "小中学生" in t or "小・中学生" in t:
+        return 179 if is_upper else 72
+    # 「小学校3年生」「小学1年」「市内在学1年生」などの学年表記（1年生=6歳=72〜83ヶ月 〜 6年生=11歳=132〜143ヶ月）
+    m_elem = re.search(r"(?:小学(?:校)?|市内在学)\s*([1-6])\s*年生?", t)
+    if m_elem:
+        grade = int(m_elem.group(1))
+        return (grade + 6) * 12 - 1 if is_upper else (grade + 5) * 12
+    # 「中学校1年生」「中学3年」などの学年表記（1年生=12歳=144〜155ヶ月 〜 3年生=14歳=168〜179ヶ月）
+    m_jr = re.search(r"中学(?:校)?\s*([1-3])\s*年生?", t)
+    if m_jr:
+        grade = int(m_jr.group(1))
+        return (grade + 12) * 12 - 1 if is_upper else (grade + 11) * 12
     if "小学生" in t or "学童" in t:
         return 143 if is_upper else 72
+    if "中学生" in t:
+        return 179 if is_upper else 144
     if "妊婦" in t or "マタニティ" in t or "プレママ" in t:
         return 0
 
@@ -130,8 +175,10 @@ def _parse_bound_token(token: str, is_upper: bool) -> Optional[int]:
             return max(0, total - 1)
         return total
 
-    # 5. 「生後Mヶ月」「Mヶ月」表記
-    m_mo = re.search(r"(?:生後)?\s*(\d+)\s*(?:ヶ月|か月|カ月|箇月|月齢|月)", t)
+    # 5. 「生後Mヶ月」「Mヶ月」表記（「8月6日」のような暦日は誤認しない）
+    m_mo = re.search(r"(?:生後)?\s*(\d+)\s*(?:ヶ月|か月|カ月|箇月|月齢)", t)
+    if not m_mo:
+        m_mo = re.search(r"生後\s*(\d+)\s*月(?!\s*\d)", t)
     if m_mo:
         months = int(m_mo.group(1))
         if is_upper and ("未満" in t):
@@ -148,6 +195,10 @@ def _parse_bound_token(token: str, is_upper: bool) -> Optional[int]:
             # 日本の行政・保育表記で上限の「3歳児」「3歳」は 3歳11ヶ月(47ヶ月) を指す
             return (years + 1) * 12 - 1
         return years * 12
+
+    # 7. 明示数値がない単独の「幼児」表記（例: 「3歳の幼児」は上で 47ヶ月 として解決済み）
+    if "幼児" in t:
+        return 71 if is_upper else 36
 
     return None
 
@@ -176,7 +227,7 @@ def normalize_target_age(
     # 明確な具体的な数値・区分表記がなく、曖昧キーワードのみで構成される場合は即座に ambiguous とする
     has_specific_age_indicator = bool(
         re.search(
-            r"\d+\s*(?:歳|才|ヶ月|か月|カ月|箇月|月齢|月)|未就学|就学前|入学前|未就園|入園前|乳幼児|乳児|赤ちゃん|ベビー|年少|年中|年長|幼児|小学生|学童|妊婦|マタニティ|プレママ",
+            r"\d+\s*(?:歳|才|ヶ月|か月|カ月|箇月|月齢)|(?:小学(?:校)?|市内在学)\s*[1-6]\s*年生?|中学(?:校)?\s*[1-3]\s*年生?|小・?中学生|未就学|就学前|入学前|未就園|入園前|就園前|登園前|乳幼児|乳児|赤ちゃん|ベビー|年少|年中|年長|幼児|小学生|中学生|学童|妊婦|マタニティ|プレママ",
             norm,
         )
         or any(kw in norm for kw, _ in _MILESTONE_MONTHS)
@@ -190,50 +241,75 @@ def normalize_target_age(
         )
 
     # 括弧内の補足に具体的な年齢がある場合（例: 「幼児(3歳~5歳)」）も活かしつつ解析する
-    # まず範囲表現（〜, ~, から, -, －）が含まれているか確認
-    range_match = re.search(
-        r"([^〜~\-－()（）]+?)\s*(?:〜|~|から|より|\-|－|ー)\s*([^〜~\-－()（）]+)",
-        norm,
-    )
-    # もし括弧内に範囲がある場合（例: 幼児（3歳〜5歳））は括弧内を優先
+    # まず範囲表現（〜, ~, から, -, －）が含まれているか確認（複数レンジ併記にも対応）
+    range_pairs: list[tuple[str, str]] = []
+    # もし括弧内に具体的な年齢範囲がある場合（例: 幼児（3歳〜5歳））は括弧内を優先
+    # ただし「(令和8年8月6日～12月5日生まれ)」のような生年月日レンジは月齢範囲として誤認しないよう除外
     paren_range_match = re.search(
         r"[（(]([^（）()]+?(?:〜|~|から|\-|－)[^（）()]+?)[）)]",
         norm,
     )
     if paren_range_match:
         inner = paren_range_match.group(1)
-        inner_m = re.search(r"(.+?)\s*(?:〜|~|から|\-|－)\s*(.+)", inner)
-        if inner_m:
-            range_match = inner_m
+        is_birthdate_note = bool(
+            "生まれ" in inner or re.search(r"\d+\s*月\s*\d+\s*日", inner)
+        )
+        if not is_birthdate_note:
+            inner_m = re.search(r"(.+?)\s*(?:〜|~|から|\-|－)\s*(.+)", inner)
+            if inner_m:
+                range_pairs.append((inner_m.group(1).strip(), inner_m.group(2).strip()))
 
-    if range_match:
-        left_raw = range_match.group(1).strip()
-        right_raw = range_match.group(2).strip()
+    if not range_pairs:
+        for rm in re.finditer(
+            r"([^〜~\-－()（）\n、,]+?)\s*(?:〜|~|から|より|\-|－|ー)\s*([^〜~\-－()（）\n、,]+)",
+            norm,
+        ):
+            range_pairs.append((rm.group(1).strip(), rm.group(2).strip()))
 
-        # 「生後2ヶ月〜8ヶ月」のように右側に単位が省略されている場合の補完
-        if re.fullmatch(r"\d+", right_raw):
-            if re.search(r"ヶ月|か月|カ月|箇月", left_raw):
-                right_raw = right_raw + "ヶ月"
-            elif re.search(r"歳|才", left_raw):
-                right_raw = right_raw + "歳"
-        # 「0〜3歳」「2〜8ヶ月」のように左側に単位が省略されている場合の補完
-        if re.fullmatch(r"(?:生後)?\s*\d+", left_raw):
-            if re.search(r"ヶ月|か月|カ月|箇月", right_raw):
-                left_raw = left_raw + "ヶ月"
-            elif re.search(r"歳|才", right_raw):
-                left_raw = left_raw + "歳"
+    if range_pairs:
+        parsed_mins: list[int] = []
+        parsed_maxs: list[int] = []
+        has_open_upper = False
+        for left_raw, right_raw in range_pairs:
+            # 「小学校3年生〜6年生」「市内在学1年生〜4年生」「中学1年生〜3年生」のように右側の学校種が省略されている場合の補完
+            if re.search(r"(?:小学(?:校)?|市内在学)\s*[1-6]\s*年生?", left_raw) and re.match(r"^[1-6]\s*年生?", right_raw):
+                right_raw = "小学" + right_raw
+            elif re.search(r"中学(?:校)?\s*[1-3]\s*年生?", left_raw) and re.match(r"^[1-3]\s*年生?", right_raw):
+                right_raw = "中学" + right_raw
+            # 「生後2ヶ月〜8ヶ月」のように右側に単位が省略されている場合の補完
+            if re.fullmatch(r"\d+", right_raw):
+                if re.search(r"ヶ月|か月|カ月|箇月", left_raw):
+                    right_raw = right_raw + "ヶ月"
+                elif re.search(r"歳|才", left_raw):
+                    right_raw = right_raw + "歳"
+            # 「0〜3歳」「主に0〜3歳」「2〜8ヶ月」のように左側に単位が省略されている場合の補完
+            if re.search(r"\d+$", left_raw) and not re.search(r"歳|才|ヶ月|か月|カ月|箇月|年生?", left_raw):
+                if re.search(r"ヶ月|か月|カ月|箇月", right_raw):
+                    left_raw = left_raw + "ヶ月"
+                elif re.search(r"歳|才", right_raw):
+                    left_raw = left_raw + "歳"
 
-        min_m = _parse_bound_token(left_raw, is_upper=False)
-        max_m = _parse_bound_token(right_raw, is_upper=True)
-
-        if min_m is not None or max_m is not None:
-            # 「首すわり〜」など右側が空または保護者等の場合
-            if min_m is not None and max_m is None:
-                # もし全体テキストに「未就学」「未就園」等が含まれていれば上限を補完
+            lo_m = _parse_bound_token(left_raw, is_upper=False)
+            hi_m = _parse_bound_token(right_raw, is_upper=True)
+            if lo_m is None and hi_m is None:
+                continue
+            if lo_m is not None and hi_m is None:
                 if "未就園" in norm:
-                    max_m = 35
+                    hi_m = 35
                 elif "未就学" in norm or "就学前" in norm:
-                    max_m = 71
+                    hi_m = 71
+                else:
+                    has_open_upper = True
+            if lo_m is not None and hi_m is not None and lo_m > hi_m:
+                lo_m, hi_m = hi_m, lo_m
+            if lo_m is not None:
+                parsed_mins.append(lo_m)
+            if hi_m is not None:
+                parsed_maxs.append(hi_m)
+
+        if parsed_mins or parsed_maxs:
+            min_m = min(parsed_mins) if parsed_mins else None
+            max_m = None if has_open_upper else (max(parsed_maxs) if parsed_maxs else None)
             if min_m is not None and max_m is not None and min_m > max_m:
                 min_m, max_m = max_m, min_m
             return AgeRangeResult(

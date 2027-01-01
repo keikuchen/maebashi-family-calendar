@@ -6,6 +6,7 @@
 !.env.example
 *.keystore
 *.jks
+keystore.properties
 *.p12
 *.p8
 *.pem
@@ -18,6 +19,11 @@ GoogleService-Info.plist
 *service-account*.json
 *credentials*.json
 local.properties
+
+# ==============================================================================
+# Generated Event Data (managed on dedicated `data` / `data-dev` branches)
+# ==============================================================================
+/data/events.json
 
 # ==============================================================================
 # Python (crawler/)

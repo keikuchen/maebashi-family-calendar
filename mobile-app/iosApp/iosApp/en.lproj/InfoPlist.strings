@@ -1,0 +1,4 @@
+CFBundleDisplayName = "FamilyCal";
+CFBundleName = "Maebashi Family Calendar";
+NSCalendarsWriteOnlyAccessUsageDescription = "Used to add selected events to your calendar.";
+NSCalendarsUsageDescription = "Used to add selected events to your calendar.";

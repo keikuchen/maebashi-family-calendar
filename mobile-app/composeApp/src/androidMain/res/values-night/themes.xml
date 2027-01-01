@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MaebashiFamilyCalendar" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+
+    <style name="Theme.MaebashiFamilyCalendar.OssLicenses" parent="Theme.AppCompat.DayNight">
+        <item name="colorPrimary">#1B211E</item>
+        <item name="colorPrimaryDark">#1B211E</item>
+        <item name="colorAccent">#4DBD8A</item>
+        <item name="android:windowBackground">#121614</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
