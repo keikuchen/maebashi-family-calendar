@@ -82,7 +82,7 @@ roborazzi {
 
 android {
     namespace = "com.tamurakei.maebashifamilycalendar"
-    compileSdk = 35
+    compileSdk = 36
 
     val keystorePropertiesFile = rootProject.file("keystore.properties")
     val keystoreProperties = Properties().apply {
@@ -117,7 +117,7 @@ android {
     defaultConfig {
         applicationId = "com.tamurakei.maebashifamilycalendar"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
     }

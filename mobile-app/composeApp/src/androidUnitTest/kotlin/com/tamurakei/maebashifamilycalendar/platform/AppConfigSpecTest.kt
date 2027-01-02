@@ -49,6 +49,10 @@ class AppConfigSpecTest {
     fun androidApplicationIdAndLocalizedDisplayNamesMatchSpec() {
         val appContext: Context = RuntimeEnvironment.getApplication()
         assertEquals("com.tamurakei.maebashifamilycalendar", appContext.packageName)
+        assertTrue(
+            "Android targetSdk must be >= 36 to satisfy Google Play submission policy",
+            appContext.applicationInfo.targetSdkVersion >= 36,
+        )
         assertEquals(R.string.app_name, appContext.applicationInfo.labelRes)
         assertEquals(
             "AndroidManifest must explicitly disable cleartext HTTP traffic for API 26+",
