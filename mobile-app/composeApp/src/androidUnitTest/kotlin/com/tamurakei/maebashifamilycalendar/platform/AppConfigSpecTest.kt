@@ -49,6 +49,10 @@ class AppConfigSpecTest {
     fun androidApplicationIdAndLocalizedDisplayNamesMatchSpec() {
         val appContext: Context = RuntimeEnvironment.getApplication()
         assertEquals("com.tamurakei.maebashifamilycalendar", appContext.packageName)
+        assertTrue(
+            "Android targetSdk must be >= 36 to satisfy Google Play submission policy",
+            appContext.applicationInfo.targetSdkVersion >= 36,
+        )
         assertEquals(R.string.app_name, appContext.applicationInfo.labelRes)
         assertEquals(
             "AndroidManifest must explicitly disable cleartext HTTP traffic for API 26+",
@@ -128,7 +132,7 @@ class AppConfigSpecTest {
             .findAll(pbxproj)
             .count()
         assertEquals("Both Debug and Release iOS target configs must use unified Bundle ID", 2, bundleIdMatches)
-        val deviceFamilyMatches = Regex("""TARGETED_DEVICE_FAMILY = "1";""")
+        val deviceFamilyMatches = Regex("""TARGETED_DEVICE_FAMILY = "?1"?;""")
             .findAll(pbxproj)
             .count()
         assertEquals("Both Debug and Release iOS target configs must target iPhone only", 2, deviceFamilyMatches)
