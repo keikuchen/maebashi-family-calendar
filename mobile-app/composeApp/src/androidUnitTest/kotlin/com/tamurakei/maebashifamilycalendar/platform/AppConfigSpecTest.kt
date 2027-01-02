@@ -132,7 +132,7 @@ class AppConfigSpecTest {
             .findAll(pbxproj)
             .count()
         assertEquals("Both Debug and Release iOS target configs must use unified Bundle ID", 2, bundleIdMatches)
-        val deviceFamilyMatches = Regex("""TARGETED_DEVICE_FAMILY = "1";""")
+        val deviceFamilyMatches = Regex("""TARGETED_DEVICE_FAMILY = "?1"?;""")
             .findAll(pbxproj)
             .count()
         assertEquals("Both Debug and Release iOS target configs must target iPhone only", 2, deviceFamilyMatches)
